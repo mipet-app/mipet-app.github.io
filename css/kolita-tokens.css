@@ -1,0 +1,48 @@
+/* Kolita · tokens y fuentes. Lo cargan todas las páginas (también las que aún usan su estilo propio). */
+
+/* Fuentes alojadas en el sitio (más rápidas y sin depender de Google) */
+@font-face{font-family:'Fraunces';src:url(../fonts/fraunces-var.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Nunito';src:url(../fonts/nunito-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap;}
+@font-face{font-family:'Nunito';src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap;}
+@font-face{font-family:'Nunito Sans';src:url(../fonts/nunito-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Nunito Sans';src:url(../fonts/nunito-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;}
+@font-face{font-family:'Nunito Sans';src:url(../fonts/nunito-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Nunito Sans';src:url(../fonts/nunito-sans-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap;}
+
+[hidden]{display:none!important;}
+
+:root{
+  /* Paleta */
+  --forest-900:#1e2a18; --forest-800:#2b4a22; --forest-700:#3e6b2f;
+  --sage-600:#567a40; --sage-500:#6e9257; --sage-300:#b9d0a8; --sage-100:#e2eed8; --sage-50:#f1f7ec;
+  --orange-700:#b54a10; --orange-500:#ff7a33; --orange-100:#ffe1cf; --orange-50:#fff3ec;
+  --red-600:#c9372c; --red-100:#fbe3e0;
+  --white:#ffffff; --cream:#fbf7f0; --line:#e3ded3;
+
+  /* Roles */
+  --bg-page:var(--white); --bg-surface:var(--white); --bg-subtle:var(--sage-100); --bg-tint:var(--sage-50);
+  --bg-brand:var(--forest-700); --bg-brand-strong:var(--forest-900);
+  --bg-accent:var(--orange-500); --bg-accent-subtle:var(--orange-100);
+  --text-primary:var(--forest-900); --text-secondary:var(--sage-600); --text-brand:var(--forest-700);
+  --text-accent:var(--orange-700); --text-alert:var(--red-600);
+  --border:var(--line); --border-strong:var(--forest-700);
+
+  /* Tipografía */
+  --f-display:'Fraunces',Georgia,serif;
+  --f-heading:'Nunito',system-ui,sans-serif;
+  --f-body:'Nunito Sans',system-ui,sans-serif;
+
+  /* Radios, espacios, sombras */
+  --r-sm:12px; --r-md:20px; --r-lg:28px; --r-full:999px;
+  --shadow-card:0 8px 24px rgba(30,42,24,.06);
+  --shadow-pop:0 16px 48px rgba(30,42,24,.18);
+  --shadow-btn:0 3px 8px -2px rgba(62,107,47,.30),0 1px 2px rgba(43,64,23,.12);
+  --shadow-btn-orange:0 3px 8px -2px rgba(255,122,51,.30),0 1px 2px rgba(179,73,25,.12);
+
+  --container:1200px;
+
+  /* Compatibilidad con estilos viejos (historia animada, páginas sin migrar) */
+  --bg:var(--white); --soft:var(--sage-100); --mid:var(--sage-500); --deep:var(--forest-700);
+  --ink:var(--forest-900); --mut:var(--sage-600); --alert:var(--red-600); --orange:var(--orange-500);
+}
+

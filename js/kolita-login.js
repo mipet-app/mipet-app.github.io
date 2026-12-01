@@ -19,7 +19,8 @@
 
   var CSS = [
     '.kl-wrap{text-align:left;}',
-    '.kl-ico{font-size:38px;text-align:center;}',
+    '.kl-ico{width:72px;height:72px;border-radius:50%;background:#e2eed8;color:#3e6b2f;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:34px;}',
+    '.kl-ico svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}',
     '.kl-h{font-family:Fraunces,serif;font-size:21px;font-weight:700;text-align:center;margin-top:8px;}',
     '.kl-sub{font-size:12.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.6;}',
     '.kl-lbl{display:block;font-size:11px;font-weight:800;color:var(--deep);text-transform:uppercase;letter-spacing:.8px;margin:18px 0 6px;}',
@@ -60,7 +61,13 @@
     contenedor.innerHTML = '';
     var wrap = el('div', 'kl-wrap');
 
-    wrap.appendChild(el('div', 'kl-ico', opts.icono || '🔒'));
+    // Ícono de la marca (círculo verde) en vez del emoji, si hay uno equivalente
+    var ICONOS = { '🔒':'lock', '🔎':'mail', '🔍':'mail', '🩺':'vet', '✉️':'mail', '📧':'mail' };
+    var icoBox = el('div', 'kl-ico', '');
+    var icoId = ICONOS[opts.icono || '🔒'];
+    if (icoId) icoBox.innerHTML = '<svg aria-hidden="true"><use href="/img/ui/icons.svg#' + icoId + '"/></svg>';
+    else icoBox.textContent = opts.icono;
+    wrap.appendChild(icoBox);
     wrap.appendChild(el('h1', 'kl-h', opts.titulo || 'Confirma que eres tú'));
     var sub = el('p', 'kl-sub', opts.subtitulo || 'Te enviamos un código a tu correo.');
     wrap.appendChild(sub);

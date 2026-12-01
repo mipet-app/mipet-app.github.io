@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Kolita · capa de marca para las páginas de la app (registro, mis carnets,
+   carnet público, editar, pedido, gracias, veterinarios, etc.).
+   Se carga DESPUÉS del <style> propio de cada página: así recolorea y unifica
+   sin tocar el HTML ni el JavaScript que hace funcionar cada página.
+   ========================================================================== */
+
+/* 1. Las variables viejas ahora apuntan a la paleta nueva */
+:root{
+  --bg:#ffffff;
+  --soft:var(--sage-100);
+  --mid:var(--forest-700);
+  --deep:var(--forest-700);
+  --ink:var(--forest-900);
+  --mut:var(--sage-600);
+  --line:#e3ded3;
+  --alert:var(--red-600);
+  --orange:var(--orange-500);
+}
+
+/* 2. Base */
+body{font-family:var(--f-body);color:var(--text-primary);background:var(--bg-tint);-webkit-font-smoothing:antialiased;}
+h1,h2,.sec-t{color:var(--text-primary);}
+h1{font-family:var(--f-display);font-weight:600;letter-spacing:-.01em;}
+::placeholder{color:#a9b59f;}
+a{color:var(--forest-700);}
+
+/* 3. Encabezado sencillo de las páginas de formulario */
+.top{align-items:center;}
+.top .brand-logo{height:38px;width:auto;display:block;}
+.top a{font-size:14px;font-weight:800;color:var(--forest-700);}
+.brand .brand-logo,.hdr .brand-logo{height:30px;width:auto;display:block;}
+
+/* 4. Tarjeta principal */
+.wrap{border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:var(--shadow-card);background:#fff;}
+.wrap h1{font-size:28px;line-height:1.15;}
+.sub{font-size:15px;line-height:1.5;color:var(--text-secondary);}
+
+/* 5. Campos */
+label{color:var(--text-primary);font-weight:800;font-size:14px;}
+input,select,textarea{border-radius:var(--r-sm);border:1.5px solid var(--border);color:var(--text-primary);}
+input:focus,select:focus,textarea:focus{border-color:var(--forest-700);box-shadow:0 0 0 3px rgba(62,107,47,.15);}
+.hint{color:var(--text-secondary);}
+.chip.on,.chip.active{background:var(--forest-700);border-color:var(--forest-700);color:#fff;}
+.sex-btn.active{border-color:var(--forest-700);background:var(--sage-50);color:var(--forest-700);}
+.check-line input,input[type=checkbox],input[type=radio]{accent-color:var(--forest-700);}
+.opt-note{background:var(--sage-100);color:var(--forest-800);}
+
+/* 6. Pasos */
+.step-dot.active{background:var(--forest-700);color:#fff;}
+.step-dot.done{background:var(--forest-800);}
+.step-line.done{background:var(--forest-700);}
+.step-label.active{color:var(--forest-700);}
+
+/* 7. Botones: píldora, sombra suave, verde por defecto */
+.btn,.btn-next,.btn-back,.btn-ghost,.btn-wa,.btn-tel,.btn-sec,.btn-comprar,.btn-main,.btn-primary,.nav-cta{
+  border-radius:var(--r-full)!important;font-family:var(--f-body);font-weight:800;
+  transition:transform .15s ease,background-color .15s ease;
+}
+.btn,.btn-next,.btn-comprar,.btn-main{min-height:52px;}
+.btn-next,.btn-comprar,.btn-main,.nav-cta,.btn-wa:not([style*="25D366"]){box-shadow:var(--shadow-btn);}
+.btn:hover,.btn-next:hover,.btn-comprar:hover{transform:translateY(-1px);}
+.btn-ghost,.btn-sec,.btn-tel{border:2px solid var(--forest-700)!important;color:var(--forest-700)!important;background:#fff!important;}
+.btn-back{border:2px solid var(--border)!important;color:var(--text-secondary)!important;}
+/* Naranja solo para acciones clave (pagar, crear) */
+.btn-key,#btnPagar,#payBtn,.btn-pay{background:var(--orange-500)!important;color:#fff!important;box-shadow:var(--shadow-btn-orange)!important;}
+
+/* 8. Estados y avisos */
+.spinner{border-color:var(--sage-100)!important;border-top-color:var(--forest-700)!important;}
+.lost-banner{background:var(--red-600);}
+
+/* 9. Pie sencillo (si la página lo tiene) */
+.foot,.footer-mini{color:var(--text-secondary);}
+
+/* 10. Encabezados verdes de Hogares Kolita (adoptar, entregar, aprobar) */
+body>header:not(.k-nav) h1{color:inherit;}
+header a.marca img{height:40px;width:auto;margin:0 auto;display:block;}
+
+/* 11. En computador las tarjetas de formulario respiran más (como en Figma D-02) */
+@media (min-width:1024px){
+  .top{max-width:640px;margin-bottom:24px;}
+  .wrap{max-width:640px;padding:40px 48px;}
+  .wrap h1{font-size:34px;}
+}
+
+/* 12. Márgenes laterales: el texto nunca toca el borde de la pantalla.
+   Algunas páginas ponían "padding:Xpx 0" sobre .container y borraban sus márgenes. */
+.container{padding-left:max(20px,env(safe-area-inset-left,0px))!important;padding-right:max(20px,env(safe-area-inset-right,0px))!important;}
+
+/* 13. Barra superior de Placas y Blog en celular: nada se parte en dos líneas */
+.nav-link,.nav-cta{white-space:nowrap;}
+@media (max-width:480px){
+  .nav-in .brand-logo,.nav-in .brand-logo-full{height:32px;}
+  .nav-link{margin-right:10px;font-size:12.5px;}
+  .nav-cta{padding:9px 14px;font-size:12.5px;margin-left:auto;}
+}
+@media (max-width:400px){ .nav-in .nav-link{display:none;} }  /* el logo ya lleva al inicio */
+/* Tablas del blog: en celular caben completas, sin columnas cortadas en el borde */
+@media (max-width:560px){
+  .tabla{font-size:12px;width:100%;table-layout:fixed;}
+  .tabla th,.tabla td{padding:8px 6px;word-break:normal;overflow-wrap:anywhere;hyphens:auto;}
+}
+/* Pie de página sencillo (Placas, Blog): margen lateral también en pantallas pequeñas */
+footer:not(.k-footer):not(:has(> .container)){padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));}
