@@ -61,6 +61,8 @@ h1{font-family:'Fraunces',serif;font-size:23px;font-weight:700;}
 .chip-copy{background:#fff;border:1.5px solid var(--line);color:var(--mut);}
 .chip-pdf{background:#ff7a33;color:#fff;}
 .chip-pdf:disabled{opacity:.6;cursor:default;}
+.chip-del{background:#fff;border:1.5px solid #F2C9C5;color:#C9372C;}
+.chip-del:disabled{opacity:.6;cursor:default;}
 .pdf-aviso{display:none;margin-top:10px;background:#fff3ec;border:1.5px solid #EAD4C9;color:#8A5238;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;line-height:1.5;}
 .pdf-aviso.show{display:block;}
 .pdf-aviso a{display:inline-block;margin-top:6px;color:var(--deep);font-weight:800;}
@@ -282,10 +284,33 @@ function tarjeta(p){
   pdf.onclick = function(){ descargarCarnet(p, pdf, aviso); };
   acts.appendChild(pdf);
 
+  // Eliminar: para carnets creados dos veces por error
+  var del = document.createElement('button');
+  del.className = 'chip chip-del'; del.textContent = '🗑️ Eliminar';
+  del.onclick = function(){ eliminarCarnet(p, del); };
+  acts.appendChild(del);
+
   info.appendChild(acts);
   info.appendChild(aviso);
   card.appendChild(info);
   return card;
+}
+
+// ── Eliminar un carnet (por ejemplo, uno duplicado) ──
+// El servidor revisa que el carnet sea de quien lo borra y que no tenga placa ni pedido pagado.
+async function eliminarCarnet(p, btn){
+  var nombre = p.name || 'este peludo';
+  var codigo = p.short_code ? ' (código ' + p.short_code + ')' : '';
+  if(!confirm('¿Eliminar el carnet de ' + nombre + codigo + '?\n\nSe borra para siempre: su QR deja de funcionar y no se puede recuperar. Hazlo solo si es un carnet repetido.')) return;
+  btn.disabled = true; btn.textContent = 'Eliminando…';
+  var r = await KolitaAuth.client.rpc('eliminar_carnet', { p_pet_id: p.id });
+  if(r.error){
+    btn.disabled = false; btn.textContent = '🗑️ Eliminar';
+    toast('⚠️ ' + (r.error.message || 'No pudimos eliminar el carnet. Intenta de nuevo.'));
+    return;
+  }
+  toast('Listo, eliminamos el carnet de ' + nombre);
+  cargarPeludos();
 }
 
 // ── Carnet plegable en PDF ──
