@@ -143,6 +143,9 @@ details.vet-det .inner{padding-bottom:16px;}
 .placa-of .btn-ver{display:block;text-align:center;margin-top:13px;background:var(--soft);color:var(--deep);text-decoration:none;font-size:13px;font-weight:800;padding:13px;border-radius:13px;}
 .placa-of .btn-ver:hover{background:var(--mid);color:#fff;}
 
+.ya-tienes{display:none;background:var(--soft);border-radius:16px;padding:13px 15px;margin:0 0 18px;font-size:13px;line-height:1.55;color:var(--ink);}
+.ya-tienes.show{display:block;}
+.ya-tienes a{color:var(--deep);font-weight:800;}
 .vet-box{display:none;background:var(--soft);border:1.5px solid var(--mid);border-radius:15px;padding:14px 15px;margin-top:16px;}
 .vet-box label.vb-ok span{font-size:13px;}
 .vet-box.show{display:block;}
@@ -176,6 +179,7 @@ details.vet-det .inner{padding-bottom:16px;}
   <div id="formContent">
     <h1>Crea el carnet de tu peludo</h1>
     <p class="sub">Gratis, en 2 minutos. Al final recibes un enlace con QR para su collar.</p>
+    <div class="ya-tienes" id="yaTienes"></div>
 
     <div class="steps">
       <div class="step-dot active" id="dot1">1</div>
@@ -840,6 +844,7 @@ async function uploadPhoto(petId) {
 // código es lo que después te deja entrar a editar: sin contraseñas.
 async function submitForm() {
   if (!validateStep(3)) return;
+  document.getElementById('submitBtn').disabled = true;   // un solo toque
 
   // Si ya confirmaste este mismo correo hace un momento (por ejemplo, estás
   // creando el carnet de tu segundo peludo), no te pedimos el código otra vez.
@@ -871,6 +876,7 @@ async function submitForm() {
   volver.className = 'btn-plain';
   volver.textContent = '← Corregir mi correo';
   volver.onclick = function () {
+    document.getElementById('submitBtn').disabled = false;
     caja.style.display = 'none';
     caja.innerHTML = '';
     document.getElementById('formContent').style.display = 'block';
@@ -880,9 +886,85 @@ async function submitForm() {
 }
 
 // ── GUARDAR EN SUPABASE ──────────────────────────
+// ── CARNETS REPETIDOS ────────────────────────────
+// A veces la página se demora y la persona vuelve a crear el mismo carnet.
+// Si ya existe uno con el mismo nombre creado hace menos de 24 horas, no se crea otro.
+// Si es más viejo, solo preguntamos (puede ser otro peludo con el mismo nombre).
+var guardandoCarnet = false;
+
+function fechaBonita(iso){
+  var d = new Date(iso);
+  var hoy = new Date();
+  var hora = d.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
+  if (d.toDateString() === hoy.toDateString()) return 'hoy a las ' + hora;
+  return 'el ' + d.toLocaleDateString('es-CO', { day: 'numeric', month: 'long' });
+}
+
+function preguntarRepetido(r){
+  return new Promise(function(resolve){
+    var reciente = r.estado === 'reciente';
+    var n = r.nombre || 'Tu peludo';
+    document.getElementById('repT').textContent = reciente ? '¡' + n + ' ya tiene su carnet!' : 'Ya tienes un carnet de ' + n;
+    document.getElementById('repP').textContent = reciente
+      ? 'Lo creaste ' + fechaBonita(r.creado) + ', así que no hace falta crearlo otra vez. Si es otro peludo con el mismo nombre, solo ponle un nombre que los diferencie, por ejemplo "' + n + ' pequeña".'
+      : 'Lo creaste ' + fechaBonita(r.creado) + '. ¿Este es otro peludo con el mismo nombre?';
+    var ver = document.getElementById('repVer');
+    ver.textContent = reciente ? 'Ver el carnet de ' + n : 'Ver mis carnets';
+    ver.href = reciente && r.short_code ? (KOLITA_CORTO + r.short_code) : 'mis-carnets.html';
+    var otro = document.getElementById('repOtro');
+    otro.textContent = reciente ? 'Cambiar el nombre' : 'Sí, es otro peludo';
+    otro.onclick = function(){
+      document.getElementById('repAsk').classList.remove('show');
+      resolve(!reciente);
+    };
+    document.getElementById('repAsk').classList.add('show');
+  });
+}
+
+async function revisarRepetido(){
+  try{
+    var r = await KolitaAuth.client.rpc('revisar_carnet_repetido', { p_nombre: v('petName') });
+    if (r.error || !r.data || !r.data.length) return true;   // si no podemos revisar, no estorbamos
+    return await preguntarRepetido(r.data[0]);
+  }catch(e){ return true; }
+}
+
+function volverAlNombre(){
+  document.getElementById('formContent').style.display = 'block';
+  document.getElementById('submitBtn').disabled = false;
+  try { goStep(1); } catch(e){}
+  var campo = document.getElementById('petName');
+  if (campo) { campo.focus(); campo.select(); }
+}
+
+// Al abrir la página: si ya entró con su correo, le contamos qué carnets tiene.
+async function mostrarCarnetsQueYaTiene(){
+  try{
+    var sesion = await KolitaAuth.sesionActual();
+    if (!sesion) return;
+    var r = await KolitaAuth.client.from('pets').select('name').order('created_at', { ascending: true });
+    if (r.error || !r.data || !r.data.length) return;
+    var nombres = r.data.map(function(p){ return p.name || 'Sin nombre'; });
+    var lista = nombres.length === 1 ? nombres[0]
+      : nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1];
+    var caja = document.getElementById('yaTienes');
+    caja.textContent = '';
+    caja.appendChild(document.createTextNode('¡Qué bueno verte de nuevo! Ya tienes ' + (nombres.length === 1 ? 'el carnet de ' : 'los carnets de ') + lista + '. Si este es para otro peludo, sigue adelante. '));
+    var a = document.createElement('a');
+    a.href = 'mis-carnets.html'; a.textContent = 'Ver mis carnets →';
+    caja.appendChild(a);
+    caja.classList.add('show');
+  }catch(e){}
+}
+
 async function guardarCarnet() {
-  document.getElementById('loadingOv').classList.add('show');
+  if (guardandoCarnet) return;          // evita el doble toque
+  guardandoCarnet = true;
   var cliente = KolitaAuth.client;
+
+  var sigue = await revisarRepetido();
+  if (!sigue) { guardandoCarnet = false; volverAlNombre(); return; }
+  document.getElementById('loadingOv').classList.add('show');
 
   try {
     var sesion = await KolitaAuth.sesionActual();
@@ -948,7 +1030,17 @@ async function guardarCarnet() {
     };
 
     var ins = await cliente.from('pets').insert(petData);
-    if (ins.error) throw new Error(ins.error.message || 'Error al guardar');
+    if (ins.error) {
+      // La base de datos también frena los repetidos de las últimas 24 horas
+      if (String(ins.error.message || '').indexOf('KOLITA_REPETIDO') !== -1) {
+        document.getElementById('loadingOv').classList.remove('show');
+        guardandoCarnet = false;
+        await revisarRepetido();
+        volverAlNombre();
+        return;
+      }
+      throw new Error(ins.error.message || 'Error al guardar');
+    }
 
     // Permiso para el veterinario: solo si la familia marcó la casilla.
     // Si esto falla, el carnet ya quedó creado: no lo damos por perdido.
@@ -974,6 +1066,7 @@ async function guardarCarnet() {
     document.getElementById('viewBtn').onclick = function(){ window.open(createdPetUrl, '_blank'); };
 
   } catch(error) {
+    guardandoCarnet = false;
     document.getElementById('loadingOv').classList.remove('show');
     document.getElementById('formContent').style.display = 'block';
     document.getElementById('submitBtn').disabled = false;
@@ -1006,6 +1099,7 @@ function toast(msg, isError) {
 
 // ── RESET ────────────────────────────────────────
 function resetForm() {
+  guardandoCarnet = false;
   document.getElementById('successScreen').classList.remove('show');
   var ov = document.getElementById('otpScreen');
   ov.style.display = 'none'; ov.innerHTML = '';
@@ -1044,6 +1138,7 @@ function resetForm() {
 }
 
 pintarChipsVacunas();
+mostrarCarnetsQueYaTiene();
 </script>
 <!-- Si encontró a su veterinario pero no marcó la casilla -->
 <div class="vet-ask" id="vetAsk">
@@ -1053,6 +1148,16 @@ pintarChipsVacunas();
     <p id="vetAskP"></p>
     <button type="button" class="btn btn-next" onclick="vetRespuesta(true)">Sí, autorizarlo</button>
     <button type="button" class="btn btn-back" onclick="vetRespuesta(false)">No, por ahora</button>
+  </div>
+</div>
+<!-- Carnet que parece repetido -->
+<div class="vet-ask" id="repAsk">
+  <div class="vet-ask-box">
+    <svg width="40" height="40" style="color:var(--deep);" aria-hidden="true"><use href="/img/ui/icons.svg#paw"/></svg>
+    <h3 id="repT"></h3>
+    <p id="repP"></p>
+    <a class="btn btn-next" id="repVer" href="mis-carnets.html" style="display:block;text-align:center;text-decoration:none;">Ver mis carnets</a>
+    <button type="button" class="btn btn-back" id="repOtro">Sí, es otro peludo</button>
   </div>
 </div>
 </body>
