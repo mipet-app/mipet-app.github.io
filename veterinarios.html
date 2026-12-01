@@ -14,17 +14,18 @@
 </script>
 
 <title>Veterinarios — Kolita</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/kolita-tokens.css">
+<script src="/js/kolita-icons.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js" integrity="sha384-faMlYZUtkJj+Sh6Bmu/L0GzPcraRWN6CW+9RH3GUrK/Z0WS9tgaNNt0tHiLxsbdb" crossorigin="anonymous"></script>
 <script src="js/kolita-auth.js"></script>
 <script src="js/kolita-login.js"></script>
 <style>
 :root{
-  --bg:#FBFCFA; --soft:#EDF2EA; --mid:#7C9877; --deep:#556F51; --ink:#3C4A3A; --mut:#93A28F;
-  --line:#E4EAE1; --alert:#C87B5B;
+  --bg:#ffffff; --soft:#e2eed8; --mid:#3e6b2f; --deep:#3e6b2f; --ink:#1e2a18; --mut:#567a40;
+  --line:#e3ded3; --alert:#b54a10;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{font-family:'Nunito Sans',sans-serif;background:#F1F3EF;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 16px 60px;color:var(--ink);}
+body{font-family:'Nunito Sans',sans-serif;background:#f1f7ec;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 16px 60px;color:var(--ink);}
 
 .top{max-width:520px;width:100%;display:flex;align-items:center;gap:8px;margin-bottom:18px;}
 .brand-k{width:32px;height:32px;flex-shrink:0;}
@@ -103,7 +104,7 @@ input:focus,select:focus{border-color:var(--mid);}
 .fecha small{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;}
 .fecha b{font-size:13px;color:var(--ink);}
 .fecha i{display:block;font-style:normal;font-size:10.5px;font-weight:800;margin-top:2px;color:var(--mut);}
-.fecha.pronto{border-color:#E8CDBE;background:#FDF7F3;}
+.fecha.pronto{border-color:#E8CDBE;background:#fff3ec;}
 .fecha.pronto i{color:var(--alert);}
 .pet .acciones .chip{flex:1;justify-content:center;padding:10px 8px;}
 .vacio{text-align:center;padding:22px 8px;font-size:13px;color:var(--mut);line-height:1.65;}
@@ -113,7 +114,7 @@ input:focus,select:focus{border-color:var(--mid);}
 .modal.show{display:flex;}
 .modal-box{background:var(--bg);border-radius:26px 26px 0 0;padding:24px 22px 30px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;}
 .modal-box h3{font-family:'Fraunces',serif;font-size:20px;}
-.err{background:#FDF7F3;border:1.5px solid #EAD4C9;color:#B0603F;border-radius:13px;padding:12px 14px;font-size:12.5px;font-weight:700;line-height:1.55;margin-top:14px;display:none;}
+.err{background:#fff3ec;border:1.5px solid #EAD4C9;color:#B0603F;border-radius:13px;padding:12px 14px;font-size:12.5px;font-weight:700;line-height:1.55;margin-top:14px;display:none;}
 .err.show{display:block;}
 
 .ver{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer;margin-top:12px;}
@@ -122,12 +123,12 @@ input:focus,select:focus{border-color:var(--mid);}
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--deep);color:#fff;padding:12px 22px;border-radius:14px;font-size:13px;font-weight:700;opacity:0;transition:.3s;z-index:60;max-width:90%;text-align:center;}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
 </style>
+<link rel="stylesheet" href="/css/kolita-app.css">
 </head>
 <body>
 
 <div class="top">
-  <svg class="brand-k" viewBox="0 0 92 92"><rect x="2" y="2" width="88" height="88" rx="24" fill="#7C9877"/><path d="M32 24 L32 68" stroke="#FBFCFA" stroke-width="9" stroke-linecap="round"/><path d="M34 48 C 48 46, 58 36, 56 24" fill="none" stroke="#FBFCFA" stroke-width="9" stroke-linecap="round"/><path d="M34 48 C 48 52, 58 60, 62 70" fill="none" stroke="#DCE8D8" stroke-width="9" stroke-linecap="round"/></svg>
-  <span class="brand-name">kolita</span><span class="brand-tag">· veterinarios</span>
+  <img class="brand-logo" src="/img/ui/logo-kolita.svg" alt="Kolita" width="130" height="40"><span class="brand-tag">· veterinarios</span>
   <a href="index.html">← Inicio</a>
 </div>
 

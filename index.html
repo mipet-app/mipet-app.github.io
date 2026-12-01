@@ -4,14 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kolita | Carnet digital gratis con QR para perros y gatos — Colombia</title>
+<meta name="description" content="Carnet digital gratis para perros y gatos. Vacunas, recordatorios y modo perdido. Si se pierde, quien lo encuentre avisa a tu familia sin que tu número quede expuesto. Hecho en Colombia 🐾">
 <link rel="canonical" href="https://kolita.co/">
-  <link rel="alternate" hreflang="es" href="https://kolita.co/">
-  <link rel="alternate" hreflang="en" href="https://kolita.co/en/">
+<link rel="alternate" hreflang="es" href="https://kolita.co/">
+<link rel="alternate" hreflang="en" href="https://kolita.co/en/">
+<meta name="theme-color" content="#3e6b2f">
 
 <!-- Vista previa al compartir en WhatsApp, Instagram y Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kolita.co/">
-<meta property="og:title" content="Kolita | Si se pierde, vuelve a casa">
+<meta property="og:title" content="Kolita | Cada peludo merece volver a casa">
 <meta property="og:description" content="El carnet digital gratis de tu peludo, con QR para su collar. Si alguien lo encuentra, avisa a tu familia sin que tu número quede expuesto.">
 <meta property="og:image" content="https://kolita.co/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,435 +21,404 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Kolita">
 <meta name="twitter:card" content="summary_large_image">
-  <!-- Google tag (gtag.js) -->
+
+<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-381DD74KP3"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-381DD74KP3');
 </script>
-<meta name="description" content="Carnet digital gratis para perros y gatos. Vacunas, recordatorios y modo perdido. Si se pierde, quien lo encuentre avisa a tu familia sin que tu número quede expuesto. Hecho en Colombia 🐾">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-var.woff2" crossorigin>
+<link rel="stylesheet" href="css/kolita-tokens.css">
+<script src="js/kolita-icons.js"></script>
+<link rel="stylesheet" href="css/kolita-ui.css">
+<link rel="preload" as="image" href="img/ui/golden.webp">
+
 <style>
-:root{
-  --bg:#FBFCFA; --soft:#EEF3E9; --mid:#718B61; --deep:#3F5737; --ink:#293827; --mut:#7F8D7B;
-  --line:#E1E8DE; --alert:#C87B5B; --orange:#FF7A45;
+/* ── Página de inicio ─────────────────────────────────── */
+
+/* Hero: perro asomado sobre la tarjeta verde */
+.hero{background:var(--sage-50);padding-top:40px;overflow:hidden;}
+.hero .top{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;position:relative;z-index:0;}
+.hero h1{display:flex;flex-direction:column;align-items:center;line-height:.95;color:var(--forest-900);}
+.hero h1 .light{font-family:var(--f-heading);font-weight:300;font-size:clamp(23px,6.2vw,58px);letter-spacing:-.01em;text-transform:uppercase;}
+.hero h1 .bold{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,9.6vw,92px);letter-spacing:-.005em;text-transform:uppercase;}
+.hero .dog{position:relative;width:min(440px,82vw);margin:calc(-.42 * clamp(34px,9.6vw,92px)) auto 0;z-index:1;}  /* la cabeza tapa la parte baja del titular */
+.hero .dog img{position:relative;z-index:1;width:100%;height:auto;}
+/* sombras de las patas sobre la tarjeta */
+.hero .paw-shadow{position:absolute;z-index:0;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(8,16,5,.7),rgba(8,16,5,0));filter:blur(3px);}
+.hero .paw-shadow.l{left:0;width:25%;top:89%;} .hero .paw-shadow.r{left:79%;width:21%;top:96%;}  /* centradas bajo cada pata (medidas sobre la foto) */
+.hero .panel{position:relative;z-index:0;margin:calc(-.16 * min(440px,82vw)) auto 0;max-width:1000px;background:var(--forest-800);border-radius:0;box-shadow:0 0 0 100vmax var(--forest-800);clip-path:inset(0 -100vmax -100vmax -100vmax);padding:calc(.17 * min(440px,82vw) + 36px) 56px 52px;display:flex;align-items:center;gap:40px;color:#fff;}
+.hero .panel .txt{flex:1;}
+.hero .panel h2{font-family:var(--f-heading);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.2;}
+.hero .panel p{margin-top:8px;color:var(--sage-300);font-size:17px;}
+.hero .panel .actions{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.hero .panel .lost{color:#fff;font-weight:800;font-size:15px;text-underline-offset:4px;}
+.hero .notes{position:relative;z-index:1;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:26px 0 36px;color:var(--sage-300);font-size:14px;font-weight:700;}
+.hero .notes span{display:inline-flex;align-items:center;gap:6px;}
+.hero .notes .ico{width:16px;height:16px;color:var(--sage-300);}
+@media (max-width:720px){
+  .hero{padding-top:28px;}
+  .hero .panel{flex-direction:column;align-items:stretch;text-align:center;padding:calc(.17 * 82vw + 20px) 22px 28px;gap:22px;}
+  .hero .panel .actions .btn{width:100%;justify-content:space-between;}
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html{scroll-behavior:smooth;}
-body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--ink);}
 
-/* Ancho: 1120 para aprovechar la pantalla, pero el TEXTO largo se limita
-   aparte porque una línea de más de ~75 caracteres hace perder el renglón. */
-.container{max-width:1120px;margin:0 auto;padding:0 24px;}
+/* Contador + confianza */
+.trust{display:flex;justify-content:center;}
+.trust .count{margin-top:40px;}  /* solo se ve cuando hay 10+ carnets */
+.trust .count{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--r-md);background:var(--bg-subtle);}
+.trust .count strong{font-family:var(--f-heading);font-weight:800;font-size:28px;}
+.trust .count .ico{color:var(--forest-700);}
 
-/* ── nav ── */
-nav{position:sticky;top:0;background:rgba(251,252,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20;}
-.nav-in{display:flex;align-items:center;gap:10px;padding:12px 0;}
-.brand-box{display:flex;align-items:center;gap:9px;text-decoration:none;}
-.brand-logo-full{height:46px;width:auto;display:block;}
-.brand-word{font-family:'Quicksand',sans-serif;font-weight:700;font-size:26px;color:var(--deep);letter-spacing:-.3px;}
-.nav-link{margin-left:auto;font-size:13px;font-weight:800;color:var(--deep);text-decoration:none;margin-right:14px;}
-.nav-cta{background:var(--mid);color:#fff;text-decoration:none;font-size:13px;font-weight:800;padding:10px 18px;border-radius:12px;transition:.2s;}
-.nav-cta:hover{background:var(--deep);}
+/* Cómo funciona */
+.how{display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:center;}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:28px;}
+.step{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;}
+.step .ico-circle{width:44px;height:44px;border-radius:14px;}
+.step .ico-circle .ico{width:22px;height:22px;}
+.step h3{font-family:var(--f-heading);font-weight:800;font-size:17px;}
+.step p{color:var(--text-secondary);font-size:15px;margin-top:2px;}
+.how .stage{position:relative;display:flex;justify-content:center;}
+.how .stage::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--sage-100);top:90px;left:50%;transform:translateX(-50%);z-index:-1;}
+@media (max-width:900px){ .how{grid-template-columns:1fr;gap:40px;} }
 
-/* ── hero ── */
-.hero{padding:56px 0 52px;}
-.hero-in{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center;}
-.hero-txt{text-align:left;}
-.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--deep);font-size:11.5px;font-weight:800;padding:7px 15px;border-radius:20px;letter-spacing:.3px;}
-.hero h1{font-family:'Fraunces',serif;font-size:clamp(32px,5.2vw,50px);font-weight:700;line-height:1.1;margin-top:16px;letter-spacing:-1.2px;}
-.hero h1 em{font-style:normal;color:var(--mid);}
-.hero p{font-size:clamp(14.5px,2.5vw,17px);color:var(--mut);font-weight:600;margin:16px 0 0;line-height:1.65;max-width:470px;}
-.hero p strong{color:var(--deep);}
-.hero-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:15px;font-size:15px;font-weight:800;text-decoration:none;transition:.2s;border:none;cursor:pointer;font-family:'Nunito Sans',sans-serif;}
-.btn-main{background:var(--mid);color:#fff;box-shadow:0 8px 22px rgba(113,139,97,.35);}
-.btn-main:hover{background:var(--deep);transform:translateY(-2px);}
-.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--deep);}
-.btn-ghost:hover{border-color:var(--mid);}
-.hero-note{font-size:11.5px;color:var(--mut);margin-top:14px;font-weight:700;}
-.trust-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
-.trust-pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;color:var(--deep);}
-.hero-product-note{font-size:12px!important;margin-top:12px!important;color:var(--mut)!important;}
+/* Por qué importa */
+.why-main{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.why-main img{width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;object-position:55% 45%;border-radius:var(--r-lg);}
+.why-main blockquote{font-family:var(--f-display);font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.15;color:var(--forest-900);margin:14px 0 12px;}
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;}
+.story{display:flex;flex-direction:column;gap:10px;}
+.story h3{margin-top:6px;}
+@media (max-width:900px){ .why-main,.stories{grid-template-columns:1fr;gap:24px;} }
 
-/* ── tarjeta demo ── */
-.demo-card{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 50px rgba(63,87,55,.13);}
-.d-top{display:flex;align-items:center;gap:12px;}
-.d-photo{width:54px;height:54px;border-radius:15px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:26px;}
-.d-name{font-family:'Fraunces',serif;font-size:21px;font-weight:700;}
-.d-sub{font-size:11.5px;color:var(--mut);font-weight:600;}
-.d-badge{margin-left:auto;font-size:9.5px;font-weight:800;background:var(--soft);color:var(--deep);padding:5px 10px;border-radius:20px;}
-.d-row{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-top:9px;font-size:12.5px;font-weight:700;}
-.d-ok{font-size:10px;font-weight:800;background:var(--soft);color:var(--deep);padding:3px 9px;border-radius:20px;}
-.d-btn{margin-top:12px;background:var(--mid);color:#fff;border-radius:12px;padding:12px;text-align:center;font-size:12.5px;font-weight:800;}
+/* Más que una placa */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.feature{display:flex;flex-direction:column;gap:12px;}
+.feature p{color:var(--text-secondary);}
+.features-cta{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:40px;font-weight:800;font-size:17px;}
+.included{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px;padding:26px 28px;}
+.included li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:15px;}
+.included li .ico{width:18px;height:18px;color:var(--forest-700);margin-top:2px;}
+@media (max-width:900px){ .features{grid-template-columns:1fr 1fr;} .included{grid-template-columns:1fr;} }
+@media (max-width:600px){ .features{grid-template-columns:1fr;} }
 
-/* ── secciones ── */
-section{padding:64px 0;}
-.band-soft{background:var(--soft);}
-.band-white{background:#fff;}
-.sec-kicker{text-align:center;font-size:11px;font-weight:800;color:var(--mid);text-transform:uppercase;letter-spacing:2px;}
-.sec-title{text-align:center;font-family:'Fraunces',serif;font-size:clamp(25px,4vw,36px);font-weight:700;margin-top:8px;}
-.sec-sub{text-align:center;font-size:14px;color:var(--mut);font-weight:600;line-height:1.65;margin:12px auto 0;max-width:560px;}
-.sec-sub strong{color:var(--deep);}
+/* Físico + placas */
+.physical{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;}
+.card-slider{position:relative;}
+.card-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r-md);}
+.card-track::-webkit-scrollbar{display:none;}
+.card-track img{flex:0 0 100%;scroll-snap-align:center;width:100%;height:auto;border-radius:var(--r-md);box-shadow:var(--shadow-card);}
+.card-faces{display:flex;justify-content:center;gap:8px;margin-top:16px;}
+.card-faces button{padding:9px 18px;border-radius:var(--r-full);border:1px solid var(--border);background:#fff;font-weight:800;font-size:14px;color:var(--text-primary);}
+.card-faces button[aria-pressed="true"]{background:var(--forest-700);border-color:var(--forest-700);color:#fff;}
+.spec{list-style:none;display:flex;flex-direction:column;gap:10px;padding:22px 24px;margin:22px 0;}
+.spec li{display:flex;gap:10px;font-size:15px;}
+.spec li .ico{width:18px;height:18px;color:var(--forest-700);margin-top:2px;}
+.price{font-family:var(--f-display);font-weight:600;font-size:36px;color:var(--forest-900);}
+.price small{font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--text-secondary);margin-left:6px;}
+.buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+@media (max-width:900px){ .physical{grid-template-columns:1fr;gap:32px;} }
 
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:38px;}
-.why-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;}
-.why-card .w-emoji{font-size:32px;}
-.why-card h3{font-family:'Fraunces',serif;font-size:18px;margin-top:12px;line-height:1.35;}
-.why-card p{font-size:13.5px;color:var(--mut);font-weight:600;line-height:1.7;margin-top:8px;}
-.why-card p strong{color:var(--deep);}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.product{display:flex;flex-direction:column;gap:12px;padding:22px;}
+.product .ph{position:relative;aspect-ratio:1;border-radius:var(--r-md);background:#f5f2ec;overflow:hidden;display:grid;place-items:center;}
+.product .ph img{width:88%;height:88%;object-fit:contain;transition:opacity .2s;}
+.product .tags{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;}
+.product h3{font-family:var(--f-display);font-weight:600;font-size:26px;}
+.product .more{font-weight:800;font-size:14px;color:var(--forest-700);text-decoration:none;}
+.product .more:hover{text-decoration:underline;}
+.product p{color:var(--text-secondary);font-size:15px;}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.swatches button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--border);padding:0;}
+.swatches button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--forest-700);}
+.swatch-name{font-size:13px;font-weight:800;}
+.product .row{display:flex;align-items:baseline;margin-top:auto;padding-top:8px;}
+.product .price{font-size:32px;}
+.ship{margin-top:24px;display:flex;align-items:center;gap:12px;}
+@media (max-width:900px){ .products{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto;} }
 
-.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:38px;}
-.step-card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px 24px;text-align:center;}
-.step-num{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--deep);font-family:'Fraunces',serif;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto;}
-.step-emoji{font-size:36px;margin-top:14px;}
-.step-card h3{font-family:'Fraunces',serif;font-size:18px;margin-top:10px;}
-.step-card p{font-size:13.5px;color:var(--mut);font-weight:600;line-height:1.65;margin-top:6px;}
+/* Veterinarios */
+.vet{display:flex;align-items:center;gap:32px;padding:48px;background:var(--forest-700);border-radius:var(--r-lg);color:#fff;}
+.vet .ico-circle{width:88px;height:88px;border-radius:50%;background:var(--forest-900);color:#fff;}
+.vet .ico-circle .ico{width:42px;height:42px;}
+.vet p{color:var(--sage-100);font-size:18px;margin-top:8px;max-width:640px;}
+.vet .btn{margin-left:auto;}
+@media (max-width:900px){ .vet{flex-direction:column;align-items:flex-start;padding:32px 24px;} .vet .btn{margin-left:0;} }
 
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:38px;}
-.feat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px;}
-.feat-ico{font-size:28px;}
-.feat h3{font-family:'Fraunces',serif;font-size:17px;margin-top:10px;}
-.feat p{font-size:13px;color:var(--mut);font-weight:600;line-height:1.65;margin-top:6px;}
+/* Preguntas */
+.faq-wrap{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:start;}
+@media (max-width:900px){ .faq-wrap{grid-template-columns:1fr;gap:24px;} }
 
-/* ── bloque gratis: punto de conversión principal ── */
-.free-box{background:#fff;border:2px solid var(--mid);border-radius:28px;padding:42px 30px;max-width:660px;margin:0 auto;box-shadow:0 14px 40px rgba(63,87,55,.08);}
-.free-title{font-family:'Fraunces',serif;font-size:clamp(23px,3.5vw,30px);font-weight:700;line-height:1.25;text-align:center;}
-.free-list{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:13px;}
-.free-list li{position:relative;padding-left:31px;font-size:14px;font-weight:600;line-height:1.55;}
-.free-list li::before{content:'✓';position:absolute;left:0;top:0;width:21px;height:21px;background:var(--mid);color:#fff;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
-.free-list li strong{color:var(--deep);}
-.hero-count{margin-top:10px;font-size:13px;font-weight:700;color:var(--deep);}
-.hero-count strong{font-family:'Fraunces',serif;font-size:16px;}
-.vet-band{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:26px 28px;}
-.vet-band-ico{font-size:44px;flex:none;}
-.vet-band-txt{flex:1;min-width:240px;}
-.vet-band-txt h2{font-family:'Fraunces',serif;font-size:22px;font-weight:700;}
-.vet-band-txt p{font-size:14px;color:var(--mut);font-weight:600;line-height:1.6;margin-top:6px;}
-.free-cta{display:block;text-align:center;margin-top:28px;background:var(--mid);color:#fff;text-decoration:none;font-size:16px;font-weight:800;padding:17px;border-radius:15px;transition:.2s;box-shadow:0 8px 22px rgba(113,139,97,.3);}
-.free-cta:hover{background:var(--deep);transform:translateY(-2px);}
-.free-foot{margin-top:14px;font-size:12.5px;font-weight:700;color:var(--mut);line-height:1.6;text-align:center;}
-
-/* ── productos ── */
-.products-head{max-width:650px;margin:0 auto;text-align:center;}
-.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:38px;}
-.product-card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;transition:.2s;}
-.product-card:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(63,87,55,.09);}
-.product-card.featured{border-color:var(--mid);box-shadow:0 14px 36px rgba(63,87,55,.08);}
-.product-visual{height:245px;border-radius:18px;background:#F7F8F4;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px;}
-.product-visual img{max-width:100%;max-height:100%;object-fit:contain;}
-.carnet-slider{position:relative;width:100%;height:100%;}
-.carnet-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
-  height:100%;gap:0;scrollbar-width:none;-ms-overflow-style:none;border-radius:12px;}
-.carnet-track::-webkit-scrollbar{display:none;}
-.carnet-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:2px;}
-.carnet-slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 8px 22px rgba(41,56,39,.12);}
-.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;
-  background:rgba(255,255,255,.94);border:1px solid var(--line);color:var(--deep);
-  font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 12px rgba(41,56,39,.14);z-index:2;transition:.15s;}
-.slider-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.08);}
-.slider-arrow.prev{left:2px;}
-.slider-arrow.next{right:2px;}
-.slider-dots{display:flex;justify-content:center;gap:7px;margin-top:10px;}
-.slider-dots button{width:8px;height:8px;border-radius:50%;border:none;padding:0;cursor:pointer;
-  background:var(--line);transition:.2s;}
-.slider-dots button[aria-current="true"]{background:var(--mid);width:22px;border-radius:99px;}
-.slider-cap{text-align:center;font-size:10.5px;font-weight:800;color:var(--mut);margin-top:7px;
-  text-transform:uppercase;letter-spacing:.8px;}
-.product-tag{align-self:flex-start;background:var(--soft);color:var(--deep);font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:6px 10px;border-radius:999px;margin-bottom:12px;}
-.tag-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
-.tag-row .product-tag{margin-bottom:0;}
-.favorite-tag{background:var(--orange);color:#fff;font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:6px 10px;border-radius:999px;}
-.product-card h3{font-family:'Fraunces',serif;font-size:21px;margin-top:16px;}
-.product-card p{font-size:13px;color:var(--mut);font-weight:600;line-height:1.65;margin-top:7px;}
-.detail-link{display:inline-block;margin-top:6px;color:var(--deep);font-size:11.5px;font-weight:800;text-decoration:none;}
-.detail-link:hover{text-decoration:underline;}
-.opt-lbl{font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;margin-top:14px;}
-.colores{display:flex;gap:9px;margin-top:9px;flex-wrap:wrap;}
-.colores button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:.15s;}
-.colores button:hover{transform:scale(1.1);}
-.colores button[aria-pressed="true"]{border-color:var(--deep);box-shadow:0 0 0 3px var(--soft);}
-.color-nom{font-size:11.5px;font-weight:700;color:var(--deep);margin-top:8px;min-height:15px;}
-.product-price{font-family:'Fraunces',serif;font-size:29px;font-weight:700;color:var(--deep);margin-top:auto;padding-top:18px;}
-.product-price small{font-family:'Nunito Sans',sans-serif;font-size:11px;color:var(--mut);}
-.product-btn{display:block;text-align:center;margin-top:12px;background:var(--deep);color:#fff;text-decoration:none;font-size:13.5px;font-weight:800;padding:14px;border-radius:14px;transition:.2s;}
-.product-btn:hover{background:#30442B;}
-.optional-note{max-width:760px;margin:24px auto 0;text-align:center;background:var(--soft);border-radius:16px;padding:15px 18px;font-size:12.5px;font-weight:700;color:var(--deep);line-height:1.6;}
-.ver-placas{display:block;text-align:center;margin-top:20px;color:var(--deep);font-size:14px;font-weight:800;text-decoration:none;}
-.ver-placas:hover{text-decoration:underline;}
-
-/* ── FAQ: aquí sí van desplegables ── */
-.faq-box{max-width:680px;margin:32px auto 0;}
-.faq-box>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
-  gap:16px;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:18px;
-  box-shadow:0 8px 24px rgba(63,87,55,.06);transition:.2s;}
-.faq-box>summary::-webkit-details-marker{display:none;}
-.faq-box>summary:hover{border-color:var(--mid);}
-.faq-box>summary b{font-size:14.5px;color:var(--ink);}
-.faq-box>summary small{display:block;font-size:11.5px;color:var(--mut);font-weight:700;margin-top:3px;}
-.faq-open{background:var(--deep);color:#fff;border-radius:12px;padding:10px 15px;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none;}
-.faq-box[open]>summary{margin-bottom:12px;}
-.faq-box[open] .faq-open{font-size:0;}
-.faq-box[open] .faq-open::after{content:'Ocultar';font-size:11.5px;}
-.faq-list{display:flex;flex-direction:column;gap:10px;}
-.faq-list details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px;}
-.faq-list summary{font-size:14px;font-weight:800;padding:17px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;}
-.faq-list summary::-webkit-details-marker{display:none;}
-.faq-list summary::after{content:'+';font-family:'Fraunces',serif;font-size:20px;color:var(--mid);flex-shrink:0;}
-.faq-list details[open] summary::after{content:'–';}
-.faq-list details p{font-size:13px;color:var(--mut);font-weight:600;line-height:1.7;padding-bottom:17px;}
-.faq-list details p a{color:var(--deep);}
-
-/* ── cierre ── */
-.cta-end{text-align:center;}
-.cta-box{background:var(--deep);border-radius:28px;padding:52px 28px;}
-.cta-box h2{font-family:'Fraunces',serif;font-size:clamp(25px,4vw,34px);color:#fff;font-weight:700;}
-.cta-box p{color:#C9DAC4;font-size:14px;font-weight:600;margin-top:10px;}
-.cta-box .btn-main{margin-top:26px;background:var(--mid);}
-.cta-box .btn-main:hover{background:#8BA886;}
-
-footer{border-top:1px solid var(--line);padding:28px 0 36px;text-align:center;}
-footer .f-brand{display:flex;align-items:center;justify-content:center;}
-.brand-logo-footer{height:38px;width:auto;display:block;}
-footer .f-brand{gap:8px;}
-.brand-word-footer{font-family:'Quicksand',sans-serif;font-weight:700;font-size:21px;color:var(--deep);}
-footer p{font-size:11.5px;color:var(--mut);font-weight:600;margin-top:10px;}
-
-/* ── botón fijo en celular ── */
-.sticky-cta{display:none;}
-@media(max-width:860px){
-  .hero{padding:40px 0 34px;}
-  .hero-in{grid-template-columns:1fr;gap:32px;}
-  .hero-txt{text-align:center;}
-  .hero p{margin-left:auto;margin-right:auto;}
-  .hero-btns{justify-content:center;}
-  .trust-strip{justify-content:center;}
-  .demo-card{margin:0 auto;}
-  section{padding:48px 0;}
-  body{padding-bottom:74px;}
-  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;
-    background:rgba(251,252,250,.96);backdrop-filter:blur(8px);
-    border-top:1px solid var(--line);padding:11px 16px;}
-  .sticky-cta a{display:block;text-align:center;background:var(--mid);color:#fff;
-    text-decoration:none;font-size:15px;font-weight:800;padding:15px;border-radius:14px;}
-}
-@media(max-width:760px){
-  .product-grid{grid-template-columns:1fr;}
-  .product-visual{height:225px;}
-  .carnet-preview{gap:7px;}
-  .colores{justify-content:center;}
-  .product-card{text-align:center;}
-  .product-tag,.tag-row{align-self:center;}
-}
-@media(max-width:560px){
-  .brand-logo-full{height:38px;}
-  .brand-word{font-size:22px;}
-}
+/* Cierre */
+.closing{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.closing .ico-circle{width:64px;height:64px;border-radius:50%;}
 </style>
 </head>
-<body>
+<body class="has-sticky">
 
-<nav> 
-  <div class="container nav-in">
-    <a href="index.html" class="brand-box">
-      <img class="brand-logo-full" src="/logo-kolita.png" alt="">
-      <span class="brand-word">kolita</span>
-    </a>
-    <a href="mis-carnets.html" class="nav-link">Mis carnets</a>
-    <a class="nav-cta" href="registro.html">Crear carnet gratis</a>
+<a class="sr-only" href="#contenido">Saltar al contenido</a>
+
+<!-- ══ NAVEGACIÓN ══ -->
+<header class="k-nav">
+  <div class="container inner">
+    <a class="logo" href="/" aria-label="Kolita, inicio"><img src="img/ui/logo-kolita.svg" alt="Kolita" width="152" height="47"></a>
+    <nav class="links" aria-label="Principal">
+      <a href="#como">Cómo funciona</a>
+      <a href="placas.html">Placas</a>
+      <a href="veterinarios.html">Veterinarios</a>
+      <a href="adoptar.html">Adoptar</a>
+      <a href="/blog/">Blog</a>
+      <a class="mine" href="mis-carnets.html">Mis carnets</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="registro.html">Crear carnet gratis</a>
+    <details class="menu">
+      <summary aria-label="Abrir menú"><svg class="ico"><use href="img/ui/icons.svg#menu"/></svg></summary>
+      <div class="menu-panel">
+        <a href="#como">Cómo funciona</a>
+        <a href="placas.html">Placas y carnet físico</a>
+        <a href="veterinarios.html">Veterinarios</a>
+        <a href="adoptar.html">Adoptar · Hogares Kolita</a>
+        <a href="/blog/">Blog</a>
+        <a href="mis-carnets.html">Mis carnets</a>
+        <a class="btn btn-primary" href="registro.html">Crear carnet gratis</a>
+      </div>
+    </details>
   </div>
-</nav>
+</header>
 
-<!-- ══ 1. ATENCIÓN ══ -->
-<header class="hero container">
-  <div class="hero-in">
+<main id="contenido">
 
-    <div class="hero-txt">
-      <span class="hero-badge">🐾 Identificación inteligente · Hecho en Colombia</span>
-      <h1>Si se pierde,<br>vuelve a <em>casa</em></h1>
-      <p>El carnet digital de tu peludo: sus vacunas, su historial y un QR para su collar. Si alguien lo encuentra, avisa a tu familia <strong>sin que tu número quede expuesto</strong>.</p>
-      <div class="hero-btns">
-        <a class="btn btn-main" href="registro.html">Crear su carnet 🐾</a>
-        <a class="btn btn-ghost" href="perfil.html?id=pet_1783916734681_olda0f">Ver un ejemplo</a>
-      </div>
-      <div class="hero-note">Sin descargar apps · Sin tarjeta · Listo en 2 minutos</div>
-      <div class="hero-note">🌎 <a href="/en/" style="color:var(--deep);">English version</a> · <a href="/blog/" style="color:var(--deep);">Blog</a></div>
-      <div class="hero-count" id="heroCount" hidden>🐾 Ya hay <strong id="heroCountN">—</strong> peludos con su carnet Kolita</div>
-      <div class="trust-strip">
-        <span class="trust-pill">✓ Carnet digital gratis</span>
-        <span class="trust-pill">🔒 Tu número protegido</span>
-        <span class="trust-pill">📱 Funciona desde el navegador</span>
-      </div>
-      <p class="hero-product-note">¿Quieres llevarlo también en físico? Más abajo puedes pedir el carnet impreso o una placa con su QR. Son opcionales.</p>
+<!-- ══ 1. HERO ══ -->
+<section class="hero">
+  <div class="container">
+    <div class="top">
+      <span class="badge"><svg class="ico"><use href="img/ui/icons.svg#paw"/></svg>Hecho en Colombia · gratis para siempre</span>
+      <h1><span class="light">Cada peludo merece</span><span class="bold">volver a casa</span></h1>
     </div>
+    <div class="dog">
+      <img src="img/ui/golden.webp" alt="Un golden retriever asomado con las patas sobre la tarjeta" width="990" height="837">
+      <span class="paw-shadow l"></span><span class="paw-shadow r"></span>
+    </div>
+    <div class="panel">
+      <div class="txt">
+        <h2>Su carnet digital gratis, con un QR para el collar</h2>
+        <p>Si alguien lo encuentra, te avisa sin ver nunca tu número.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-pill-arrow" href="registro.html" data-crear="hero">Crear su carnet gratis <span class="arrow"><svg class="ico"><use href="img/ui/icons.svg#chevron-right"/></svg></span></a>
+        <a class="lost" href="mis-carnets.html">Mi peludo se perdió →</a>
+      </div>
+    </div>
+    <div class="notes">
+      <span><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Sin descargar apps</span>
+      <span><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Sin tarjeta</span>
+      <span><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Listo en 2 minutos</span>
+    </div>
+  </div>
+</section>
 
-<!-- ═══════════ KOLITA · HISTORIA ANIMADA (va en el hero, en lugar de .demo-card) ═══════════ -->
+<!-- ══ 2. CONTADOR Y CONFIANZA ══ -->
+<div class="container trust">
+  <div class="count" id="heroCount" hidden><svg class="ico"><use href="img/ui/icons.svg#paw"/></svg><strong id="heroCountN">—</strong><span class="muted">peludos ya tienen su carnet Kolita</span></div>
+</div>
+
+<!-- ══ 3. CÓMO FUNCIONA ══ -->
+<section class="section" id="como">
+  <div class="container how">
+    <div>
+      <div class="sec-head left" style="margin-bottom:0">
+        <span class="overline">Así de simple</span>
+        <h2 class="h1">Protegido en 3 pasos</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="ico-circle"><svg class="ico"><use href="img/ui/icons.svg#id-card"/></svg></span><div><h3>1. Crea su carnet</h3><p>Nombre, foto, vacunas y tu contacto. Gratis, desde el celular, en 2 minutos.</p></div></div>
+        <div class="step"><span class="ico-circle accent"><svg class="ico"><use href="img/ui/icons.svg#tag"/></svg></span><div><h3>2. Pon el QR en su collar</h3><p>Recibes un enlace único con su QR. Lo imprimes gratis, o pides la placa Kolita grabada en metal.</p></div></div>
+        <div class="step"><span class="ico-circle"><svg class="ico"><use href="img/ui/icons.svg#bell"/></svg></span><div><h3>3. Te avisan sin exponerte</h3><p>Quien lo encuentre se identifica primero. A tu correo llega quién es, dónde está y su ubicación.</p></div></div>
+      </div>
+      <p style="margin-top:22px"><a class="btn-link btn" href="perfil.html?id=pet_1783916734681_olda0f">Ver un carnet de ejemplo →</a></p>
+    </div>
+    <div class="stage">
 <style>
+/* Historia animada · versión con la identidad nueva (pantallas hi-fi HF-11, HF-12, E-01) */
 .historia{width:100%;max-width:330px;display:flex;flex-direction:column;align-items:center;}
-.h-tel{position:relative;width:272px;height:548px;background:#1E2A1D;border-radius:44px;padding:11px;box-shadow:0 26px 60px rgba(41,56,39,.28),inset 0 0 0 2px #344632;}
-.h-notch{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:88px;height:24px;background:#1E2A1D;border-radius:14px;z-index:5;}
-.h-pantalla{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;clip-path:inset(0 round 34px);background:var(--bg);}
-.h-esc{position:absolute;inset:0;opacity:0;transform:translateX(18px);transition:opacity .55s ease,transform .55s ease;pointer-events:none;display:flex;flex-direction:column;}
+.h-tel{position:relative;width:288px;max-width:100%;aspect-ratio:288/594;background:var(--forest-900);border-radius:46px;padding:11px;box-shadow:0 30px 60px -20px rgba(30,42,24,.38),0 0 0 1px rgba(30,42,24,.2);}
+.h-isla{position:absolute;top:21px;left:50%;transform:translateX(-50%);width:86px;height:24px;background:#0d130a;border-radius:14px;z-index:30;}
+.h-pantalla{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;clip-path:inset(0 round 36px);background:#fff;font-family:var(--f-body);color:var(--forest-900);}
+.h-estado{position:absolute;top:0;left:0;right:0;height:40px;display:flex;justify-content:space-between;align-items:center;padding:4px 24px 0;font:800 12px var(--f-body);z-index:25;color:var(--forest-900);transition:color .3s;}
+.h-estado.claro{color:#fff;}
+.h-estado i{font-style:normal;letter-spacing:1px;font-size:10px;}
+.h-esc{position:absolute;inset:0;opacity:0;transform:translateX(18px);transition:opacity .5s ease,transform .5s ease;pointer-events:none;display:flex;flex-direction:column;}
 .h-esc.on{opacity:1;transform:none;}
 .h-esc.fuera{transform:translateX(-18px);}
+.h-ico{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.h-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:999px;background:var(--forest-700);color:#fff;font:800 12.5px var(--f-body);box-shadow:0 4px 10px -4px rgba(30,42,24,.45);text-align:center;padding:0 14px;text-decoration:none;}
+.h-btn.naranja{background:var(--orange-500);box-shadow:0 6px 14px -6px rgba(255,122,51,.7);}
+.h-btn::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);opacity:0;}
+.h-btn.toque::after{animation:hOnda .6s ease-out;}
+@keyframes hOnda{0%{transform:scale(0);opacity:1}100%{transform:scale(22);opacity:0}}
+.h-chip{font:800 10px var(--f-body);background:var(--sage-100);color:var(--forest-700);padding:3px 8px;border-radius:999px;white-space:nowrap;}
 
 /* 1 · cámara escaneando la placa */
-.h-cam{background:radial-gradient(circle at 50% 42%,#5C6E58 0%,#2E3B2C 70%);align-items:center;justify-content:center;}
-.h-cam-top{position:absolute;top:52px;left:0;right:0;text-align:center;color:#DCE8D8;font-size:11px;font-weight:800;letter-spacing:1px;}
-.h-placa{position:relative;width:150px;height:96px;background:#2B2B2B;border-radius:34px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(-6deg);}
-.h-placa::before{content:'';position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#3E4C3B;}
-.h-qr{width:54px;height:54px;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;}
-.h-qr i{background:#E9ECE6;border-radius:1px;}
-.h-qr i.v{background:transparent;}
-.h-placa-txt{color:#E9ECE6;font-size:8px;font-weight:800;line-height:1.5;}
-.h-mira{position:absolute;width:190px;height:150px;}
-.h-mira b{position:absolute;width:26px;height:26px;border:3px solid #FFFFFF;}
-.h-mira b:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0;}
-.h-mira b:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0;}
-.h-mira b:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 8px;}
-.h-mira b:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 8px 0;}
-.h-linea{position:absolute;left:8px;right:8px;height:2px;background:linear-gradient(90deg,transparent,#B9E3A8,transparent);box-shadow:0 0 12px #B9E3A8;animation:hBarrido 1.6s ease-in-out infinite;}
-@keyframes hBarrido{0%,100%{top:10px}50%{top:136px}}
-.h-link{position:absolute;bottom:58px;left:22px;right:22px;background:rgba(255,255,255,.95);border-radius:14px;padding:10px 12px;font-size:11px;font-weight:700;color:#293827;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(10px);transition:.4s;}
-.h-esc.on .h-link{opacity:1;transform:none;transition-delay:1.9s;}
-.h-link span{flex:1;}
-.h-link em{font-style:normal;color:#3F5737;font-weight:800;}
+.h-cam{background:#0f140c;}
+.h-cam .h-fondo{position:absolute;inset:-20px;background-size:cover;background-position:center 30%;filter:blur(3px) brightness(.7);}
+.h-cam-top{position:absolute;top:52px;left:0;right:0;text-align:center;color:rgba(255,255,255,.78);font:800 10.5px var(--f-body);letter-spacing:.14em;}
+.h-placa{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a3a3a,#111 70%);box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 4px #2a2a2a;display:grid;place-items:center;}
+.h-placa svg{width:54px;height:54px;}
+.h-mira{position:absolute;left:50%;top:50%;width:152px;height:152px;margin:-76px;}
+.h-mira b{position:absolute;width:28px;height:28px;border:4px solid #fff;border-radius:6px;}
+.h-mira b:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;}
+.h-mira b:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;}
+.h-mira b:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;}
+.h-mira b:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;}
+.h-linea{position:absolute;left:10px;right:10px;height:2px;top:10px;background:var(--orange-500);box-shadow:0 0 12px var(--orange-500);border-radius:2px;}
+.h-esc.on .h-linea{animation:hBarrido 1.4s ease-in-out infinite alternate;}
+@keyframes hBarrido{to{top:140px}}
+.h-link{position:absolute;left:12px;right:12px;bottom:28px;background:#fff;border-radius:18px;padding:9px 9px 9px 11px;display:flex;align-items:center;gap:9px;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:translateY(150%);transition:transform .45s cubic-bezier(.2,.8,.2,1);}
+.h-link.ver{transform:none;}
+.h-link .ic{width:32px;height:32px;border-radius:10px;background:var(--sage-100);color:var(--forest-700);display:grid;place-items:center;flex:none;}
+.h-link .tx{min-width:0;flex:1;}
+.h-link b{display:block;font:800 11.5px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.h-link small{display:block;font:600 10px var(--f-body);color:var(--sage-600);}
+.h-link .h-btn{min-height:30px;font-size:11px;padding:0 12px;box-shadow:none;}
 
-/* 2 · el carnet en modo perdido */
-.h-alerta{background:var(--alert);color:#fff;text-align:center;font-size:11px;font-weight:800;padding:44px 10px 10px;}
-.h-carnet{padding:16px 16px 0;flex:1;display:flex;flex-direction:column;gap:9px;}
-.h-marca{display:flex;align-items:center;gap:6px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:13px;color:var(--ink);}
-.h-marca img{width:22px;height:22px;object-fit:contain;border-radius:6px;}
-.h-quien{display:flex;align-items:center;gap:12px;margin-top:4px;}
-.h-foto{width:66px;height:66px;border-radius:18px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:34px;}
-.h-nombre{font-family:'Fraunces',serif;font-size:24px;font-weight:700;line-height:1;color:var(--ink);}
-.h-sub{font-size:11px;color:var(--mut);font-weight:700;margin-top:3px;}
-.h-fila{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:11px;font-weight:700;color:var(--ink);}
-.h-fila i{font-style:normal;font-size:9.5px;background:var(--soft);color:var(--deep);padding:2px 8px;border-radius:12px;}
-.h-boton{margin-top:auto;margin-bottom:22px;background:var(--mid);color:#fff;border-radius:13px;padding:12px;text-align:center;font-size:12px;font-weight:800;}
-.h-esc.on .h-boton{animation:hLatido 1.2s ease-in-out .9s 2;}
-@keyframes hLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.05);box-shadow:0 8px 20px rgba(113,139,97,.45)}}
+/* 2 · carnet en modo perdido (HF-16 / HF-11) */
+.h-alerta{background:var(--red-600);color:#fff;text-align:center;padding:46px 8px 9px;font:800 11px/1.3 var(--f-body);letter-spacing:-.01em;}
+.h-alerta small{display:block;font:600 10px var(--f-body);opacity:.88;margin-top:2px;}
+.h-carnet{padding:11px 14px 16px;flex:1;display:flex;flex-direction:column;gap:7px;}
+.h-foto{height:150px;border-radius:18px;background-size:cover;background-position:center 30%;flex:none;}
+.h-nombre{font:600 27px/1 var(--f-display);letter-spacing:-.01em;margin-top:3px;}
+.h-sub{font:600 11px var(--f-body);color:var(--sage-600);}
+.h-fila{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:7px 10px;font:700 11.5px var(--f-body);}
+.h-fila span{display:flex;align-items:center;gap:6px;}
+.h-fila .h-ico{color:var(--forest-700);}
+.h-carnet .h-btn{margin-top:auto;}
 
-/* 3 · quien la encontró avisa */
-.h-form{padding:48px 18px 0;flex:1;display:flex;flex-direction:column;}
-.h-form h4{font-family:'Fraunces',serif;font-size:18px;color:var(--ink);}
-.h-form p{font-size:10.5px;color:var(--mut);font-weight:600;line-height:1.5;margin-top:4px;}
-.h-campo{margin-top:12px;}
-.h-campo small{display:block;font-size:8.5px;font-weight:800;color:var(--deep);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;}
-.h-campo div{min-height:34px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:600;color:var(--ink);}
-.h-campo div.escribiendo{border-color:var(--mid);}
-.h-campo div.escribiendo::after{content:'|';color:var(--mid);animation:hCursor .8s steps(1) infinite;margin-left:1px;}
+/* 3 · quien la encontró avisa (HF-12) */
+.h-form{padding:50px 16px 16px;flex:1;display:flex;flex-direction:column;gap:9px;position:relative;}
+.h-volver{display:flex;align-items:center;gap:4px;font:800 13px var(--f-heading);}
+.h-form h4{font:600 21px/1.15 var(--f-display);letter-spacing:-.01em;margin-top:2px;}
+.h-form p{font:600 11px/1.45 var(--f-body);color:var(--sage-600);margin-top:-4px;}
+.h-campo small{display:block;font:800 10.5px var(--f-body);margin-bottom:4px;}
+.h-campo div{min-height:36px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font:600 12px/1.35 var(--f-body);transition:border-color .2s;}
+.h-campo div.escribiendo{border-color:var(--forest-700);}
+.h-campo div.escribiendo::after{content:'';display:inline-block;width:1.5px;height:13px;background:var(--forest-700);margin-left:1px;vertical-align:-2px;animation:hCursor .8s steps(1) infinite;}
 @keyframes hCursor{50%{opacity:0}}
-.h-enviar{margin-top:auto;margin-bottom:22px;background:var(--mid);color:#fff;border-radius:13px;padding:12px;text-align:center;font-size:12px;font-weight:800;transition:.25s;}
-.h-enviar.listo{background:var(--deep);}
+.h-privado{display:flex;gap:5px;align-items:flex-start;font:600 10px/1.4 var(--f-body);color:var(--sage-600);}
+.h-privado .h-ico{width:12px;height:12px;margin-top:1px;}
+.h-form .h-btn{margin-top:auto;}
+.h-enviado{position:absolute;left:16px;right:16px;bottom:66px;background:var(--sage-50);border:1.5px solid var(--sage-300);color:var(--forest-800);border-radius:14px;padding:10px 12px;font:800 12px var(--f-body);display:flex;gap:6px;align-items:center;transform:translateY(20px);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s;}
+.h-enviado.ver{transform:none;opacity:1;}
 
-/* 4 · el aviso le llega a la familia */
-.h-bloqueo{background:linear-gradient(170deg,#55704E 0%,#2E3B2C 100%);align-items:center;color:#fff;}
-.h-hora{margin-top:64px;font-size:54px;font-weight:300;letter-spacing:-1px;font-family:'Nunito Sans',sans-serif;}
-.h-fecha{font-size:12px;font-weight:700;opacity:.85;}
-.h-notif{margin-top:34px;width:calc(100% - 24px);background:rgba(251,252,250,.97);border-radius:18px;padding:12px 13px;color:#293827;opacity:0;transform:translateY(-30px);transition:.6s cubic-bezier(.2,.9,.3,1.2);}
-.h-esc.on .h-notif{opacity:1;transform:none;transition-delay:.6s;}
-.h-notif-top{display:flex;align-items:center;gap:6px;font-size:10px;color:#7F8D7B;font-weight:700;}
-.h-notif-top img{width:16px;height:16px;border-radius:4px;object-fit:contain;}
+/* 4 · el aviso le llega a la familia (E-01) */
+.h-bloqueo{background:linear-gradient(160deg,var(--forest-800),var(--forest-900) 70%);color:#fff;align-items:center;}
+.h-hora{margin-top:96px;font:600 60px/1 var(--f-display);letter-spacing:-.02em;}
+.h-fecha{font:700 12px var(--f-body);opacity:.8;margin-top:6px;}
+.h-notif{margin-top:30px;width:calc(100% - 22px);background:rgba(255,255,255,.97);color:var(--forest-900);border-radius:20px;padding:11px 13px;box-shadow:0 16px 30px rgba(0,0,0,.3);transform:translateY(-30px) scale(.96);opacity:0;transition:.5s cubic-bezier(.2,.8,.2,1);}
+.h-notif.ver{transform:none;opacity:1;}
+.h-notif-top{display:flex;align-items:center;gap:6px;font:700 10.5px var(--f-body);color:var(--sage-600);}
+.h-notif-top svg{width:17px;height:17px;}
 .h-notif-top span:last-child{margin-left:auto;}
-.h-notif b{display:block;font-size:12.5px;margin-top:6px;}
-.h-notif p{font-size:11px;line-height:1.45;margin-top:3px;color:#3F5737;font-weight:600;}
-.h-candado{margin-top:14px;background:rgba(255,255,255,.14);border-radius:20px;padding:7px 13px;font-size:10.5px;font-weight:800;opacity:0;transition:.5s;}
-.h-esc.on .h-candado{opacity:1;transition-delay:1.6s;}
+.h-notif b{display:block;font:800 13px var(--f-body);margin:6px 0 2px;}
+.h-notif p{font:600 11.5px/1.45 var(--f-body);}
+.h-candado{margin-top:18px;display:flex;align-items:center;gap:6px;white-space:nowrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 13px;border-radius:999px;font:800 11px var(--f-body);opacity:0;transform:translateY(8px);transition:.4s .2s;}
+.h-candado.ver{opacity:1;transform:none;}
 
 /* 5 · vuelve a casa */
-.h-casa{align-items:center;justify-content:center;text-align:center;padding:0 22px;background:radial-gradient(circle at 50% 38%,#FFFFFF 0%,var(--soft) 75%);}
-.h-abrazo{position:relative;font-size:76px;line-height:1;}
-.h-corazon{position:absolute;font-size:20px;opacity:0;}
-.h-esc.on .h-corazon{animation:hFlota 2.4s ease-out infinite;}
-.h-corazon:nth-child(2){left:-18px;top:6px;animation-delay:.2s!important;}
-.h-corazon:nth-child(3){right:-16px;top:-6px;animation-delay:.9s!important;}
-.h-corazon:nth-child(4){left:28px;top:-26px;animation-delay:1.5s!important;}
-@keyframes hFlota{0%{opacity:0;transform:translateY(8px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-36px) scale(1.1)}}
-.h-casa h4{font-family:'Fraunces',serif;font-size:23px;color:var(--ink);margin-top:20px;line-height:1.2;}
-.h-casa p{font-size:12px;color:var(--deep);font-weight:700;margin-top:10px;line-height:1.55;}
-.h-casa a{margin-top:22px;background:var(--mid);color:#fff;text-decoration:none;border-radius:13px;padding:12px 18px;font-size:12.5px;font-weight:800;pointer-events:auto;}
+.h-casa{background:var(--sage-50);align-items:center;justify-content:center;text-align:center;padding:56px 20px 22px;}
+.h-casa-foto{width:164px;height:164px;border-radius:50%;background-size:cover;background-position:center 30%;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--orange-500);transform:scale(.85);transition:transform .6s cubic-bezier(.2,.9,.3,1.3);}
+.h-esc.on .h-casa-foto{transform:none;}
+.h-corazon{position:absolute;top:150px;width:20px;height:20px;opacity:0;}
+.h-corazon svg{width:100%;height:100%;}
+.h-esc.on .h-corazon{animation:hFlota 2.6s ease-out infinite;}
+@keyframes hFlota{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.1)}}
+.h-casa h4{font:600 28px/1.05 var(--f-display);letter-spacing:-.01em;margin-top:22px;}
+.h-casa p{font:600 12.5px/1.5 var(--f-body);color:var(--sage-600);margin:8px 0 24px;}
+.h-casa .h-btn{align-self:stretch;pointer-events:auto;}
 
 /* debajo del celular */
-.h-texto{min-height:46px;margin-top:20px;text-align:center;font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;max-width:300px;transition:opacity .3s;}
-.h-puntos{display:flex;gap:8px;margin-top:10px;align-items:center;}
+.h-texto{min-height:46px;margin-top:20px;text-align:center;font:700 15px/1.5 var(--f-body);color:var(--forest-900);max-width:310px;}
+.h-puntos{display:flex;gap:8px;margin-top:8px;align-items:center;}
 .h-puntos button{width:8px;height:8px;border-radius:8px;border:none;padding:0;background:var(--line);cursor:pointer;transition:.3s;}
-.h-puntos button.on{width:24px;background:var(--mid);}
-.h-pausa{margin-left:6px;white-space:nowrap;background:none;border:none;font-size:11px;font-weight:800;color:var(--mut);cursor:pointer;font-family:'Nunito Sans',sans-serif;}
+.h-puntos button.on{width:26px;background:var(--forest-700);}
+.h-puntos button.h-pausa{width:auto;height:auto;background:none;margin-left:8px;display:inline-flex;align-items:center;gap:5px;font:800 12px var(--f-body);color:var(--forest-700);}
+.h-puntos button:focus-visible{outline:3px solid var(--orange-500);outline-offset:3px;}
+.h-pausa .h-ico{width:12px;height:12px;}
 
 @media (prefers-reduced-motion: reduce){
-  .h-esc,.h-notif,.h-link,.h-candado{transition:none!important;}
-  .h-linea,.h-corazon,.h-boton{animation:none!important;}
+  .h-esc,.h-link,.h-notif,.h-enviado,.h-candado,.h-casa-foto{transition:none!important;}
+  .h-linea,.h-corazon,.h-btn::after{animation:none!important;}
 }
 @media(max-width:860px){ .historia{margin:0 auto;} }
 </style>
 
 <div class="historia" id="historia" aria-label="Así funciona Kolita, en cinco pasos">
   <div class="h-tel">
-    <div class="h-notch"></div>
+    <div class="h-isla"></div>
     <div class="h-pantalla">
+      <div class="h-estado" id="hEstado"><span>9:41</span><i>●●● ▮</i></div>
 
       <!-- 1 -->
-      <div class="h-esc h-cam">
+      <div class="h-esc h-cam" data-claro="1">
+        <div class="h-fondo" data-foto></div>
         <div class="h-cam-top">CÁMARA</div>
+        <div class="h-placa"><svg viewBox="0 0 24 24" fill="none" stroke="#d9d9d4" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 18v3"/></svg></div>
         <div class="h-mira"><b></b><b></b><b></b><b></b><div class="h-linea"></div></div>
-        <div class="h-placa">
-          <div class="h-qr" id="hQr"></div>
-          <div class="h-placa-txt">kolita.co/p<br>G8TW358</div>
-        </div>
-        <div class="h-link">🔗 <span>Abrir <em>kolita.co</em></span> →</div>
+        <div class="h-link" id="hLink"><span class="ic"><svg class="h-ico" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="tx"><b>kolita.co/p/G8TW358</b><small>Carnet Kolita · Ibiza</small></span><span class="h-btn" id="hAbrir">Abrir</span></div>
       </div>
 
       <!-- 2 -->
-      <div class="h-esc">
-        <div class="h-alerta">🚨 ¡Estoy perdida! Ayúdame a volver a casa</div>
+      <div class="h-esc" data-claro="1">
+        <div class="h-alerta">🚨 ¡Estoy perdida! Ayúdame a volver a casa<small>Modo perdido activo · desde hoy</small></div>
         <div class="h-carnet">
-          <div class="h-marca">kolita · carnet digital</div>
-          <div class="h-quien">
-            <div class="h-foto">🐶</div>
-            <div><div class="h-nombre">Ibiza</div><div class="h-sub">Criolla · Hembra · 2 años</div></div>
-          </div>
-          <div class="h-fila">💉 Rabia <i>Al día ✓</i></div>
-          <div class="h-fila">🐛 Desparasitación <i>Al día ✓</i></div>
-          <div class="h-fila">⚠️ Alergias <i>Ninguna</i></div>
-          <div class="h-boton">🐾 Avísale a su familia</div>
+          <div class="h-foto" data-foto></div>
+          <div class="h-nombre">Ibiza</div>
+          <div class="h-sub">Criolla · Hembra · 2 años · Medellín</div>
+          <div class="h-fila"><span><svg class="h-ico"><use href="img/ui/icons.svg#shield"/></svg>Rabia</span><span class="h-chip">Al día ✓</span></div>
+          <div class="h-fila"><span><svg class="h-ico"><use href="img/ui/icons.svg#calendar"/></svg>Desparasitación</span><span class="h-chip">Al día ✓</span></div>
+          <div class="h-fila"><span><svg class="h-ico"><use href="img/ui/icons.svg#alert"/></svg>Alergias</span><span class="h-chip">Ninguna</span></div>
+          <div class="h-btn" id="hAvisar"><svg class="h-ico"><use href="img/ui/icons.svg#paw"/></svg>Avísale a su familia</div>
         </div>
       </div>
 
       <!-- 3 -->
       <div class="h-esc">
         <div class="h-form">
-          <h4>🐾 Avísale a su familia</h4>
+          <div class="h-volver"><svg class="h-ico"><use href="img/ui/icons.svg#chevron-left"/></svg>Ibiza</div>
+          <h4>Avísale a su familia</h4>
           <p>Cuéntales quién eres y dónde la viste.</p>
           <div class="h-campo"><small>Tu nombre</small><div data-txt="Carolina"></div></div>
           <div class="h-campo"><small>Tu WhatsApp</small><div data-txt="300 512 4512"></div></div>
-          <div class="h-campo"><small>¿Dónde la viste?</small><div data-txt="Parque La Presidenta. Está bien, está conmigo 💚"></div></div>
-          <div class="h-enviar" id="hEnviar">Enviar aviso 💚</div>
+          <div class="h-campo"><small>¿Dónde la viste?</small><div data-txt="Parque La Presidenta. Está bien, está conmigo"></div></div>
+          <div class="h-privado"><svg class="h-ico"><use href="img/ui/icons.svg#lock"/></svg>Solo su familia ve estos datos, para poder responderte.</div>
+          <div class="h-enviado" id="hEnviado"><svg class="h-ico"><use href="img/ui/icons.svg#check"/></svg>Aviso enviado a su familia</div>
+          <div class="h-btn" id="hEnviar">Enviar aviso</div>
         </div>
       </div>
 
       <!-- 4 -->
-      <div class="h-esc h-bloqueo">
+      <div class="h-esc h-bloqueo" data-claro="1">
         <div class="h-hora">7:42</div>
-        <div class="h-fecha">Tu celular</div>
-        <div class="h-notif">
-          <div class="h-notif-top"><span>🐾 Kolita · correo</span><span>ahora</span></div>
-          <b>🐾 Alguien encontró a Ibiza</b>
+        <div class="h-fecha">Sábado, 5 de diciembre</div>
+        <div class="h-notif" id="hNotif">
+          <div class="h-notif-top"><svg viewBox="0 0 96 93" aria-hidden="true"><rect width="96" height="93" rx="25" fill="#3E6B2F"/><path d="M33 21.5v48.7" stroke="#fff" stroke-width="10.8" stroke-linecap="round"/><path d="M61 21.5v2.9c0 12.9-10.2 19-23 20.8" stroke="#fff" stroke-width="10.8" stroke-linecap="round" fill="none"/><path d="M35.7 47.9c12.9 2.3 23.5 11.3 30.3 26" stroke="#FF7A33" stroke-width="9.9" stroke-linecap="round" fill="none"/></svg><span>Kolita · correo</span><span>ahora</span></div>
+          <b>Alguien encontró a Ibiza</b>
           <p>Carolina la tiene en el Parque La Presidenta. Te dejó su WhatsApp y la ubicación.</p>
         </div>
-        <div class="h-candado">🔒 Tu número nunca se mostró</div>
+        <div class="h-candado" id="hCandado"><svg class="h-ico"><use href="img/ui/icons.svg#lock"/></svg>Tu número nunca se mostró</div>
       </div>
 
       <!-- 5 -->
       <div class="h-esc h-casa">
-        <div class="h-abrazo">🐶<span class="h-corazon">💚</span><span class="h-corazon">💚</span><span class="h-corazon">💚</span></div>
+        <div class="h-casa-foto" data-foto></div>
+        <span class="h-corazon" style="left:62px;animation-delay:.1s"><svg viewBox="0 0 24 24" fill="#FF7A33"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <span class="h-corazon" style="left:134px;animation-delay:.9s"><svg viewBox="0 0 24 24" fill="#6E9257"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <span class="h-corazon" style="left:200px;animation-delay:1.6s"><svg viewBox="0 0 24 24" fill="#FF7A33"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
         <h4>Ibiza volvió a casa</h4>
         <p>Porque cada peludo merece<br>una forma de volver.</p>
-        <a href="registro.html">Crear su carnet gratis 🐾</a>
+        <a class="h-btn naranja" href="registro.html">Crear su carnet gratis</a>
       </div>
 
     </div>
@@ -462,76 +433,70 @@ footer p{font-size:11.5px;color:var(--mut);font-weight:600;margin-top:10px;}
 (function(){
   var raiz = document.getElementById('historia');
   if(!raiz) return;
+  var FOTO = 'img/ui/canelo.webp';
+  raiz.querySelectorAll('[data-foto]').forEach(function(e){ e.style.backgroundImage = 'url(' + FOTO + ')'; });
   var escenas = raiz.querySelectorAll('.h-esc');
-  var textos = [
-    'Ibiza se escapó. Alguien la encuentra y escanea su placa.',
-    'Ve su carnet al instante, sin descargar nada.',
-    'Para avisar, primero dice quién es y dónde la vio.',
-    'Te llega el aviso a ti. Tu número nunca quedó expuesto.',
-    'Y vuelve a casa. 💚'
-  ];
-  var tiempos = [3800, 3600, 5600, 4200, 4600];
-  var actual = -1, reloj = null, enPantalla = true, pausado = false, escritura = [];
+  var textos = ["Ibiza se escapó. Alguien la encuentra y escanea su placa.", "Ve su carnet al instante, sin descargar nada.", "Para avisar, primero dice quién es y dónde la vio.", "Te llega el aviso a ti. Tu número nunca quedó expuesto.", "Y vuelve a casa. 💚"];
+  var tiempos = [4200, 4000, 6200, 4400, 4600];
+  var L = {"paso": "Paso", "pausar": "Pausar", "seguir": "Seguir"};
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var actual = -1, reloj = null, enPantalla = true, pausado = false, pasos = [];
+  var $ = function(id){ return document.getElementById(id); };
+  function luego(ms, fn){ pasos.push(setTimeout(fn, reduce ? 0 : ms)); }
+  function tocar(el){ el.classList.remove('toque'); void el.offsetWidth; el.classList.add('toque'); }
 
-  // QR de adorno (7×7): tres esquinas llenas y puntos sueltos en el resto
-  var qr = document.getElementById('hQr');
-  var resto = '0110100101101100101101001011010';
-  var r = 0;
-  for(var k = 0; k < 49; k++){
-    var f = Math.floor(k / 7), c = k % 7;
-    var esquina = (f < 3 && c < 3) || (f < 3 && c > 3) || (f > 3 && c < 3);
-    var on = esquina || resto[r++ % resto.length] === '1';
-    var celda = document.createElement('i');
-    if(!on) celda.className = 'v';
-    qr.appendChild(celda);
-  }
-
-  var puntos = document.getElementById('hPuntos');
+  var puntos = $('hPuntos');
   textos.forEach(function(_, n){
     var b = document.createElement('button');
-    b.setAttribute('aria-label', 'Paso ' + (n + 1));
+    b.type = 'button';
+    b.setAttribute('aria-label', L.paso + ' ' + (n + 1));
     b.onclick = function(){ ir(n); };
     puntos.appendChild(b);
   });
   var bPausa = document.createElement('button');
-  bPausa.className = 'h-pausa'; bPausa.textContent = '❚❚ Pausar';
-  bPausa.onclick = function(){
-    pausado = !pausado;
-    bPausa.textContent = pausado ? '▶ Seguir' : '❚❚ Pausar';
-    if(pausado) clearTimeout(reloj); else programar();
-  };
+  bPausa.type = 'button'; bPausa.className = 'h-pausa';
+  function rotular(){ bPausa.innerHTML = pausado ? '▶ ' + L.seguir : '❚❚ ' + L.pausar; }
+  rotular();
+  bPausa.onclick = function(){ pausado = !pausado; rotular(); if(pausado) clearTimeout(reloj); else programar(); };
   puntos.appendChild(bPausa);
 
-  function limpiarEscritura(){ escritura.forEach(clearTimeout); escritura = []; }
+  function limpiar(){
+    pasos.forEach(clearTimeout); pasos = [];
+    ['hLink','hNotif','hCandado','hEnviado'].forEach(function(id){ $(id).classList.remove('ver'); });
+  }
 
   function escribir(){
     var campos = escenas[2].querySelectorAll('.h-campo div');
-    var enviar = document.getElementById('hEnviar');
     campos.forEach(function(c){ c.textContent = ''; c.classList.remove('escribiendo'); });
-    enviar.classList.remove('listo'); enviar.textContent = 'Enviar aviso 💚';
     var t = 350;
     campos.forEach(function(c){
       var txt = c.getAttribute('data-txt');
-      escritura.push(setTimeout(function(){ c.classList.add('escribiendo'); }, t));
+      if(reduce){ c.textContent = txt; return; }
+      pasos.push(setTimeout(function(){ c.classList.add('escribiendo'); }, t));
       for(var j = 1; j <= txt.length; j++){
-        (function(j){ escritura.push(setTimeout(function(){ c.textContent = txt.slice(0, j); }, t + j * 42)); })(j);
+        (function(j){ pasos.push(setTimeout(function(){ c.textContent = txt.slice(0, j); }, t + j * 38)); })(j);
       }
-      t += txt.length * 42 + 200;
-      escritura.push(setTimeout(function(){ c.classList.remove('escribiendo'); }, t));
+      t += txt.length * 38 + 200;
+      pasos.push(setTimeout(function(){ c.classList.remove('escribiendo'); }, t));
     });
-    escritura.push(setTimeout(function(){ enviar.classList.add('listo'); enviar.textContent = '✓ Aviso enviado'; }, t + 250));
+    luego(t + 200, function(){ tocar($('hEnviar')); });
+    luego(t + 550, function(){ $('hEnviado').classList.add('ver'); });
   }
 
   function ir(n){
-    clearTimeout(reloj); limpiarEscritura();
+    clearTimeout(reloj); limpiar();
     escenas.forEach(function(e, j){
       e.classList.toggle('on', j === n);
       e.classList.toggle('fuera', j < n);
     });
     puntos.querySelectorAll('button:not(.h-pausa)').forEach(function(b, j){ b.classList.toggle('on', j === n); });
-    document.getElementById('hTexto').textContent = textos[n];
+    $('hEstado').classList.toggle('claro', !!escenas[n].getAttribute('data-claro'));
+    $('hTexto').textContent = textos[n];
     actual = n;
-    if(n === 2) escribir();
+    if(n === 0){ luego(1500, function(){ $('hLink').classList.add('ver'); }); luego(3000, function(){ tocar($('hAbrir')); }); }
+    if(n === 1){ luego(2700, function(){ tocar($('hAvisar')); }); }
+    if(n === 2){ escribir(); }
+    if(n === 3){ luego(600, function(){ $('hNotif').classList.add('ver'); }); luego(1500, function(){ $('hCandado').classList.add('ver'); }); }
     programar();
   }
 
@@ -545,515 +510,285 @@ footer p{font-size:11.5px;color:var(--mut);font-weight:600;margin-top:10px;}
     new IntersectionObserver(function(ent){
       enPantalla = ent[0].isIntersecting;
       if(enPantalla) programar(); else clearTimeout(reloj);
-    }, { threshold: .35 }).observe(raiz);
+    }).observe(raiz);
   }
   ir(0);
 })();
 </script>
-<!-- ═══════════ fin historia animada ═══════════ -->
 
 
-  </div>
-</header>
-
-<!-- ══ 2. DESEO ══ -->
-<section class="band-white" id="porque">
-  <div class="container">
-    <div class="sec-kicker">¿Por qué importa?</div>
-    <h2 class="sec-title">Porque estos momentos llegan sin avisar</h2>
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="w-emoji">🚪</div>
-        <h3>"Se me voló por la puerta"</h3>
-        <p>Un descuido de 3 segundos y tu peludo está solo en una ciudad de millones. Sin identificación, dependes de la suerte y de los grupos de Facebook. <strong>Con Kolita, quien lo encuentre escanea su QR, se identifica, y a tu correo llega el aviso con dónde está.</strong></p>
-      </div>
-      <div class="why-card">
-        <div class="w-emoji">🎆</div>
-        <h3>La pólvora y los sustos</h3>
-        <p>En celebraciones con pólvora, muchos peludos se asustan, corren y pueden desorientarse. <strong>El collar con QR es su boleto de regreso a casa, funcione donde funcione el susto.</strong></p>
-      </div>
-      <div class="why-card">
-        <div class="w-emoji">📋</div>
-        <h3>"¿Cuándo fue su última vacuna?"</h3>
-        <p>El carnet de papel vive perdido en un cajón, y en la veterinaria toca responder de memoria. <strong>Con Kolita su historial completo vive en un enlace que nunca se pierde ni se moja.</strong></p>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- ══ 3. COMPRENSIÓN ══ -->
-<section class="band-soft" id="como">
+<!-- ══ 4. POR QUÉ IMPORTA ══ -->
+<section class="section bg-tint" id="porque">
   <div class="container">
-    <div class="sec-kicker">Así de simple</div>
-    <h2 class="sec-title">Protegido en 3 pasos</h2>
-    <div class="steps3">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <div class="step-emoji">📝</div>
-        <h3>Crea su carnet</h3>
-        <p>Nombre, foto, vacunas y tu contacto. Todo gratis, desde el celular, en 2 minutos.</p>
+    <div class="why-main">
+      <img src="img/ui/street.webp" alt="Un perro criollo mirando a lo lejos junto a una banca del parque" loading="lazy" width="733" height="1100">
+      <div>
+        <span class="overline">Por qué importa</span>
+        <blockquote>“Se asustó con la pólvora de Año Nuevo y salió corriendo.”</blockquote>
+        <p class="lead">En celebraciones con pólvora muchos peludos se asustan, corren y se desorientan. El collar con QR es su boleto de regreso a casa.</p>
       </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <div class="step-emoji">🏷️</div>
-        <h3>Pon el QR en su collar</h3>
-        <p>Recibes un enlace único con su código QR. Puedes imprimirlo, o pedir la placa Kolita grabada en metal.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <div class="step-emoji">💬</div>
-        <h3>Te avisan sin exponerte</h3>
-        <p>Quien lo encuentre se identifica primero. A tu correo llega quién es, dónde está y su ubicación.</p>
-      </div>
+    </div>
+    <div class="stories">
+      <article class="card story"><span class="ico-circle round"><svg class="ico"><use href="img/ui/icons.svg#door"/></svg></span><h3 class="h3">“Se me voló por la puerta”</h3><p class="muted">Un descuido de 3 segundos y tu peludo está solo en una ciudad de millones. Con Kolita, quien lo encuentre escanea su QR y a tu correo llega el aviso con dónde está.</p></article>
+      <article class="card story"><span class="ico-circle round"><svg class="ico"><use href="img/ui/icons.svg#clipboard"/></svg></span><h3 class="h3">“¿Cuándo fue su última vacuna?”</h3><p class="muted">El carnet de papel vive perdido en un cajón. Con Kolita su historial completo vive en un enlace que nunca se pierde ni se moja.</p></article>
     </div>
   </div>
 </section>
 
-<!-- ══ 4. VALOR ══ -->
-<section id="funciones">
+<!-- ══ 5. MÁS QUE UNA PLACA ══ -->
+<section class="section" id="funciones">
   <div class="container">
-    <div class="sec-kicker">Más que una placa</div>
-    <h2 class="sec-title">Todo lo de tu peludo, en un enlace</h2>
-    <div class="feat-grid">
-      <div class="feat">
-        <div class="feat-ico">💉</div>
-        <h3>Recordatorios que sí llegan</h3>
-        <p>Te avisamos por correo antes de cada vacuna y desparasitación, el día de su baño, un día antes de su cita con el veterinario y el día de su cumpleaños 🎂. Sin costo.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">🚨</div>
-        <h3>Modo perdido</h3>
-        <p>Si se pierde, su carnet lo anuncia con una franja de alerta para que todos ayuden.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">📍</div>
-        <h3>Te avisamos cada escaneo</h3>
-        <p>Cada vez que alguien escanea su QR te llega un correo con la hora y el barrio aproximado, y un botón para verlo en el mapa.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">🔒</div>
-        <h3>Tu número, protegido</h3>
-        <p>Tu celular no se muestra en el carnet. Quien encuentra a tu peludo se identifica primero y tú decides si respondes. Si algún día se pierde y prefieres que te llamen de una, tú puedes activarlo.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">📄</div>
-        <h3>Carnet para imprimir</h3>
-        <p>Descarga gratis su carnet plegable, como el de la veterinaria: lo imprimes, lo doblas en tres y pegas ahí la etiqueta de cada vacuna.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">🩺</div>
-        <h3>Tu veterinario, conectado</h3>
-        <p>Si tu veterinario está en Kolita y le das permiso, él mismo registra sus vacunas y desparasitaciones en el carnet.</p>
-      </div>
+    <div class="sec-head">
+      <span class="overline">Más que una placa</span>
+      <h2 class="h1">Todo lo de tu peludo, en un enlace</h2>
+    </div>
+    <div class="features">
+      <article class="card feature"><span class="ico-circle"><svg class="ico"><use href="img/ui/icons.svg#bell"/></svg></span><h3 class="h3">Recordatorios que sí llegan</h3><p>Antes de cada vacuna y desparasitación, el día de su baño, un día antes de su cita y el día de su cumpleaños.</p></article>
+      <article class="card feature"><span class="ico-circle accent"><svg class="ico"><use href="img/ui/icons.svg#alert"/></svg></span><h3 class="h3">Modo perdido</h3><p>Si se pierde, su carnet lo anuncia con una franja de alerta para que todos ayuden.</p></article>
+      <article class="card feature"><span class="ico-circle"><svg class="ico"><use href="img/ui/icons.svg#pin"/></svg></span><h3 class="h3">Un aviso en cada escaneo</h3><p>Te llega un correo con la hora y el barrio aproximado, y un botón para verlo en el mapa.</p></article>
+      <article class="card feature"><span class="ico-circle"><svg class="ico"><use href="img/ui/icons.svg#lock"/></svg></span><h3 class="h3">Tu número, protegido</h3><p>Quien lo encuentra se identifica primero y tú decides si respondes. Si se pierde, puedes mostrar tu número.</p></article>
+      <article class="card feature"><span class="ico-circle"><svg class="ico"><use href="img/ui/icons.svg#download"/></svg></span><h3 class="h3">Carnet para imprimir</h3><p>Su carnet plegable gratis, como el de la veterinaria: lo imprimes, lo doblas y pegas ahí cada vacuna.</p></article>
+      <article class="card feature"><span class="ico-circle"><svg class="ico"><use href="img/ui/icons.svg#vet"/></svg></span><h3 class="h3">Tu veterinario, conectado</h3><p>Si está en Kolita y le das permiso, él mismo registra sus vacunas y desparasitaciones.</p></article>
+    </div>
+    <ul class="card flat included" aria-label="Incluido gratis con cada carnet">
+      <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Carnet digital con QR para su collar</li>
+      <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Vacunas, desparasitación, alergias y veterinario</li>
+      <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Recordatorios por correo</li>
+      <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Modo perdido y aviso protegido</li>
+      <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Correo cada vez que escanean su QR</li>
+      <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Carnet plegable en PDF para imprimir</li>
+    </ul>
+    <div class="features-cta">
+      <span>Primero crea su carnet digital. Es gratis.</span>
+      <a class="btn btn-primary" href="registro.html" data-crear="ventajas">Crear su carnet gratis</a>
     </div>
   </div>
 </section>
 
-<!-- ══ 5. ACCIÓN SIN RIESGO ══ -->
-<section class="band-soft" id="gratis">
+<!-- ══ 6. CARNET FÍSICO Y PLACAS ══ -->
+<section class="section bg-tint" id="placa">
   <div class="container">
-    <div class="free-box">
-      <h2 class="free-title">Primero crea su carnet digital. Es gratis.</h2>
-      <ul class="free-list">
-        <li>Carnet digital con QR para escanear y usar en su collar</li>
-        <li>Enlace único para el collar de tu peludo</li>
-        <li>Sus vacunas, desparasitación, alergias y veterinario de confianza</li>
-        <li><strong>Recordatorios por correo:</strong> vacunas, desparasitación, baño, citas con el veterinario y cumpleaños</li>
-        <li>Modo perdido con alerta visible en su carnet</li>
-        <li><strong>Aviso protegido:</strong> quien lo encuentra se identifica primero — tus datos están seguros</li>
-        <li><strong>Aviso por correo cada vez que escanean su QR</strong>, con la hora y el barrio aproximado</li>
-        <li>Su carnet plegable en PDF, listo para imprimir cuando quieras</li>
-      </ul>
-      <a class="free-cta" href="registro.html">Crear su carnet gratis 🐾</a>
-      <p class="free-foot">Sin contraseñas · Sin tarjeta · Listo en 2 minutos</p>
+    <div class="physical">
+      <div class="card-slider">
+        <div class="card-track" id="carnetTrack">
+          <img src="carnet-ibiza-frente.png" alt="Frente del carnet físico Kolita" loading="lazy">
+          <img src="carnet-ibiza-reverso.png" alt="Reverso del carnet físico Kolita" loading="lazy">
+        </div>
+        <div class="card-faces" id="carnetFaces">
+          <button type="button" aria-pressed="true" data-i="0">Frente</button>
+          <button type="button" aria-pressed="false" data-i="1">Reverso</button>
+        </div>
+      </div>
+      <div>
+        <span class="overline">Opcional · siempre contigo</span>
+        <h2 class="h1" style="margin:12px 0">Su identificación también puede ser física</h2>
+        <p class="lead">El carnet digital sigue siendo gratis, y el plegable para imprimir en casa también. Si quieres algo más resistente, pide su carnet en PVC o una placa con su Código Kolita y su QR.</p>
+        <ul class="card flat spec">
+          <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>PVC rígido del tamaño de una cédula: cabe en la billetera</li>
+          <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Al frente: foto, nombre, raza, especie, sexo, nacimiento y peso</li>
+          <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Atrás: alergias, veterinario y responsable</li>
+          <li><svg class="ico"><use href="img/ui/icons.svg#check"/></svg>Con el QR que abre su carnet digital, siempre actualizado</li>
+        </ul>
+        <div class="buy">
+          <span class="price">$59.900<small>pago único</small></span>
+          <a class="btn btn-brand" id="btnCarnetFisico" href="pedido.html?producto=carnet">Pedir el carnet</a>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- ══ 6. PRODUCTOS FÍSICOS OPCIONALES ══ -->
-<section id="placa" class="band-white">
-  <div class="container">
-    <div class="products-head">
-      <div class="sec-kicker">Opcional · Para tenerlo siempre contigo</div>
-      <h2 class="sec-title">Su identificación también puede ser física</h2>
-      <p class="sec-sub">El carnet digital de Kolita sigue siendo <strong>gratis</strong>, y el carnet plegable para imprimir en casa también. Si quieres algo más resistente, puedes pedir su carnet en PVC tipo tarjeta o una placa con el Código Kolita y su QR.</p>
-    </div>
-
-    <div class="product-grid">
-
-      <!-- CARNET FÍSICO -->
-      <article class="product-card featured">
-        <span class="product-tag">Carnet físico</span>
-        <div class="product-visual">
-          <div class="carnet-slider">
-            <button class="slider-arrow prev" id="cPrev" aria-label="Anterior">‹</button>
-            <div class="carnet-track" id="carnetTrack">
-              <div class="carnet-slide"><img src="/carnet-ibiza-frente.png" alt="Frente del carnet físico Kolita"></div>
-              <div class="carnet-slide"><img src="/carnet-ibiza-reverso.png" alt="Reverso del carnet físico Kolita"></div>
-            </div>
-            <button class="slider-arrow next" id="cNext" aria-label="Siguiente">›</button>
-          </div>
-        </div>
-        <div class="slider-dots" id="carnetDots">
-          <button aria-current="true" aria-label="Frente"></button>
-          <button aria-current="false" aria-label="Reverso"></button>
-        </div>
-        <div class="slider-cap" id="carnetCap">Frente</div>
-        <h3>Carnet PVC tipo tarjeta</h3>
-        <p>Su identificación en PVC, del tamaño de una tarjeta de crédito, con su foto, datos y Código Kolita. Aguanta la billetera y no se moja. (El carnet plegable para imprimir en casa es gratis.)</p>
-        <div class="product-price">$59.900 <small>pago único</small></div>
-        <a class="product-btn" id="btnCarnetFisico" href="pedido.html?producto=carnet">Pedir aquí 🐾</a>
-      </article>
-
-      <!-- PLACA ESTÁNDAR -->
-      <article class="product-card">
-        <span class="product-tag">QR grabado</span>
-        <div class="product-visual">
-          <img id="imgStd" alt="Placa Kolita estándar">
-          <svg id="svgStd" viewBox="0 0 96 60" width="180" height="112">
-            <rect id="stdBody" x="2" y="2" width="92" height="56" rx="22" fill="#2B2B2B" stroke="#3C4A3A" stroke-width="1.6"/>
-            <circle cx="15" cy="30" r="4.5" fill="none" stroke="#93A28F" stroke-width="1.6"/>
-            <rect x="26" y="12" width="36" height="36" rx="2" fill="#EEEEEE" class="s-fg"/>
-            <rect x="29" y="15" width="8" height="8" fill="#2B2B2B" class="s-bg"/><rect x="51" y="15" width="8" height="8" fill="#2B2B2B" class="s-bg"/>
-            <rect x="29" y="37" width="8" height="8" fill="#2B2B2B" class="s-bg"/>
-            <rect x="41" y="27" width="3" height="3" fill="#2B2B2B" class="s-bg"/><rect x="47" y="31" width="3" height="3" fill="#2B2B2B" class="s-bg"/>
-            <text x="77" y="28" font-family="Nunito Sans" font-size="4.4" fill="#EEEEEE" text-anchor="middle" class="s-fg">kolita.co/p</text>
-            <text x="77" y="36" font-family="Nunito Sans" font-size="5.4" font-weight="bold" fill="#EEEEEE" text-anchor="middle" class="s-fg">A7K2M9</text>
-          </svg>
-        </div>
-        <h3>Placa estándar</h3>
-        <a class="detail-link" href="placas.html#estandar">Ver en grande y detalles →</a>
-        <p>Metal resistente con el QR grabado a láser. Una opción sencilla, legible y durable para el collar.</p>
-        <div class="opt-lbl">Color</div>
-        <div class="colores" id="colStd">
-          <button aria-pressed="true" style="background:#2B2B2B" data-c="#2B2B2B" data-g="#EEEEEE" data-n="Negra"></button>
-          <button aria-pressed="false" style="background:#C9CCC7" data-c="#C9CCC7" data-g="#3C4A3A" data-n="Plateada"></button>
-        </div>
-        <div class="color-nom" id="nomStd">Negra</div>
-        <div class="product-price">$69.900 <small>pago único</small></div>
-        <a class="product-btn" id="btnStd" href="pedido.html?producto=estandar">Pedir aquí 🐾</a>
-      </article>
-
-      <!-- PLACA CON FOTO -->
-      <article class="product-card">
-        <div class="tag-row"><span class="product-tag">Con su carita 🐶</span><span class="favorite-tag">Favorita</span></div>
-        <div class="product-visual">
-          <img id="imgFoto" alt="Placa Kolita con foto">
-          <svg id="svgFoto" viewBox="0 0 96 60" width="180" height="112">
-            <rect id="fotBody" x="2" y="2" width="92" height="56" rx="22" fill="#2B2B2B" stroke="#3C4A3A" stroke-width="1.6"/>
-            <circle cx="15" cy="30" r="4.5" fill="none" stroke="#93A28F" stroke-width="1.6"/>
-            <circle cx="52" cy="28" r="14" fill="#EEEEEE" class="f-fg"/>
-            <path d="M40 18 q-3 -9 3.5 -10 q3.5 3 4 7z" fill="#EEEEEE" class="f-fg"/>
-            <path d="M64 18 q3 -9 -3.5 -10 q-3.5 3 -4 7z" fill="#EEEEEE" class="f-fg"/>
-            <circle cx="47" cy="26" r="2" fill="#2B2B2B" class="f-bg"/><circle cx="57" cy="26" r="2" fill="#2B2B2B" class="f-bg"/>
-            <ellipse cx="52" cy="32.5" rx="3" ry="2.2" fill="#2B2B2B" class="f-bg"/>
-            <text x="52" y="52" font-family="Nunito Sans" font-size="6" font-weight="bold" fill="#EEEEEE" text-anchor="middle" class="f-fg">IBIZA</text>
-          </svg>
-        </div>
+    <div class="products">
+      <article class="card product">
+        <div class="ph"><img id="imgFoto" src="img/placa-foto.jpg.png" alt="Placa con la foto del peludo grabada" loading="lazy"><div class="tags"><span class="tag">Con su carita</span><span class="tag accent">Favorita</span></div></div>
         <h3>Placa con su foto</h3>
-        <a class="detail-link" href="placas.html#estandar">Ver en grande y detalles →</a>
+        <a class="more" href="placas.html#foto">Ver en grande y detalles →</a>
         <p>Su carita grabada a láser por un lado y su Código Kolita con QR por el otro.</p>
-        <div class="opt-lbl">Color</div>
-        <div class="colores" id="colFoto">
-          <button aria-pressed="true" style="background:#2B2B2B" data-c="#2B2B2B" data-g="#EEEEEE" data-n="Negra"></button>
-          <button aria-pressed="false" style="background:#C9CCC7" data-c="#C9CCC7" data-g="#3C4A3A" data-n="Plateada"></button>
-        </div>
-        <div class="color-nom" id="nomFoto">Negra</div>
-        <div class="product-price">$79.900 <small>pago único</small></div>
-        <a class="product-btn" id="btnFoto" href="pedido.html?producto=foto">Pedir aquí 🐾</a>
+        <div class="swatches" id="colFoto" aria-label="Color"><button type="button" aria-pressed="true" style="background:#2b2b2b" data-n="Negra" aria-label="Negra"></button><button type="button" aria-pressed="false" style="background:#c9cdd0" data-n="Plateada" aria-label="Plateada"></button><span class="swatch-name" id="nomFoto">Negra</span></div>
+        <div class="row"><span class="price">$79.900<small>pago único</small></span></div>
+        <a class="btn btn-brand btn-block" id="btnFoto" href="pedido.html?producto=foto&color=negra">Pedir esta placa</a>
       </article>
-
-      <!-- PLACA HUESITO -->
-      <article class="product-card">
-        <span class="product-tag">Pequeña y liviana</span>
-        <div class="product-visual">
-          <img id="imgHue" alt="Placa Kolita huesito">
-          <svg id="svgHue" viewBox="0 0 100 62" width="180" height="112">
-            <path id="hueBody" d="M23 13a11.5 11.5 0 1 0-8.5 18.5A11.5 11.5 0 1 0 23 50h54a11.5 11.5 0 1 0 8.5-18.5A11.5 11.5 0 1 0 77 13z" fill="#3FA34D" stroke="#3C4A3A" stroke-width="1.6"/>
-            <circle cx="50" cy="17" r="3.4" fill="none" stroke="#3C4A3A" stroke-width="1.4"/>
-            <rect x="36" y="24" width="28" height="24" rx="2" fill="#FFFFFF" opacity=".93"/>
-            <rect x="38" y="26" width="6" height="6" fill="#2B2B2B"/><rect x="56" y="26" width="6" height="6" fill="#2B2B2B"/>
-            <rect x="38" y="40" width="6" height="6" fill="#2B2B2B"/>
-            <rect x="48" y="35" width="2.5" height="2.5" fill="#2B2B2B"/>
-          </svg>
-        </div>
+      <article class="card product">
+        <div class="ph"><img id="imgHue" src="img/huesito-verde.png" alt="Placa huesito" loading="lazy"><div class="tags"><span class="tag">Pequeña y liviana</span></div></div>
         <h3>Placa huesito</h3>
-        <a class="detail-link" href="placas.html#huesito">Ver en grande y detalles →</a>
-        <p>Más pequeña y liviana, disponible en varios colores. Ideal para peludos chiquitos.</p>
-        <div class="opt-lbl">Color</div>
-        <div class="colores" id="colHue">
-          <button aria-pressed="true" style="background:#3FA34D" data-c="#3FA34D" data-n="Verde"></button>
-          <button aria-pressed="false" style="background:#2F6FD0" data-c="#2F6FD0" data-n="Azul"></button>
-          <button aria-pressed="false" style="background:#8B4FC4" data-c="#8B4FC4" data-n="Morada"></button>
-          <button aria-pressed="false" style="background:#E86AB0" data-c="#E86AB0" data-n="Fucsia"></button>
-          <button aria-pressed="false" style="background:#F2A7C3" data-c="#F2A7C3" data-n="Rosada"></button>
-          <button aria-pressed="false" style="background:#F2A03D" data-c="#F2A03D" data-n="Naranja"></button>
-          <button aria-pressed="false" style="background:#C9CCC7" data-c="#C9CCC7" data-n="Plateada"></button>
-          <button aria-pressed="false" style="background:#2B2B2B" data-c="#2B2B2B" data-n="Negra"></button>
+        <a class="more" href="placas.html#huesito">Ver en grande y detalles →</a>
+        <p>Más pequeña y liviana, en ocho colores. Ideal para peludos chiquitos y gatos.</p>
+        <div class="swatches" id="colHue" aria-label="Color">
+          <button type="button" aria-pressed="true"  style="background:#2fa84f" data-n="Verde" aria-label="Verde"></button>
+          <button type="button" aria-pressed="false" style="background:#2f7fe0" data-n="Azul" aria-label="Azul"></button>
+          <button type="button" aria-pressed="false" style="background:#8b4fd6" data-n="Morada" aria-label="Morada"></button>
+          <button type="button" aria-pressed="false" style="background:#e0378f" data-n="Fucsia" aria-label="Fucsia"></button>
+          <button type="button" aria-pressed="false" style="background:#f2a0c4" data-n="Rosada" aria-label="Rosada"></button>
+          <button type="button" aria-pressed="false" style="background:#f2902e" data-n="Naranja" aria-label="Naranja"></button>
+          <button type="button" aria-pressed="false" style="background:#c9cdd0" data-n="Plateada" aria-label="Plateada"></button>
+          <button type="button" aria-pressed="false" style="background:#2b2b2b" data-n="Negra" aria-label="Negra"></button>
+          <span class="swatch-name" id="nomHue">Verde</span>
         </div>
-        <div class="color-nom" id="nomHue">Verde</div>
-        <div class="product-price">$49.900 <small>pago único</small></div>
-        <a class="product-btn" id="btnHue" href="pedido.html?producto=huesito">Pedir aquí 🐾</a>
+        <div class="row"><span class="price">$49.900<small>pago único</small></span></div>
+        <a class="btn btn-brand btn-block" id="btnHue" href="pedido.html?producto=huesito&color=verde">Pedir esta placa</a>
       </article>
-
+      <article class="card product">
+        <div class="ph"><img id="imgStd" src="img/placa-negra.jpg.png" alt="Placa estándar con QR grabado" loading="lazy"><div class="tags"><span class="tag">QR grabado</span></div></div>
+        <h3>Placa estándar</h3>
+        <a class="more" href="placas.html#estandar">Ver en grande y detalles →</a>
+        <p>Metal resistente con el QR grabado a láser. Sencilla, legible y la que escanea más rápido.</p>
+        <div class="swatches" id="colStd" aria-label="Color"><button type="button" aria-pressed="true" style="background:#2b2b2b" data-n="Negra" aria-label="Negra"></button><button type="button" aria-pressed="false" style="background:#c9cdd0" data-n="Plateada" aria-label="Plateada"></button><span class="swatch-name" id="nomStd">Negra</span></div>
+        <div class="row"><span class="price">$69.900<small>pago único</small></span></div>
+        <a class="btn btn-brand btn-block" id="btnStd" href="pedido.html?producto=estandar&color=negra">Pedir esta placa</a>
+      </article>
     </div>
-
-    <a class="ver-placas" href="placas.html">Ver todas las placas en grande y con detalle →</a>
-
-    <div class="optional-note">
-      El carnet digital es gratis y funciona sin comprar ningún producto físico. El carnet impreso y las placas son complementos opcionales para quienes quieran llevar la identificación de su peludo también fuera del celular.
+    <div class="card flat ship">
+      <span class="ico-circle round" style="width:44px;height:44px;background:#fff"><svg class="ico" style="width:22px;height:22px"><use href="img/ui/icons.svg#tag"/></svg></span>
+      <p class="small"><strong>Envío desde $9.000 · gratis en pedidos desde $120.000.</strong> 2 a 3 días hábiles en Medellín y el área metropolitana, 5 a 8 en el resto de Colombia. <a href="placas.html" style="font-weight:800">Ver todas las placas →</a></p>
     </div>
   </div>
 </section>
 
-<!-- ══ 7. OBJECIONES ══ -->
-<section class="band-white" id="veterinarios">
+<!-- ══ 7. VETERINARIOS ══ -->
+<section class="section tight">
   <div class="container">
-    <div class="vet-band">
-      <div class="vet-band-ico">🩺</div>
-      <div class="vet-band-txt">
-        <h2>¿Eres veterinario?</h2>
+    <div class="vet">
+      <span class="ico-circle"><svg class="ico"><use href="img/ui/icons.svg#vet"/></svg></span>
+      <div>
+        <h2 class="h1" style="font-size:clamp(28px,3vw,36px)">¿Eres veterinario?</h2>
         <p>Registra las vacunas y desparasitaciones de tus pacientes directamente en su carnet Kolita. Las familias reciben el recordatorio y vuelven a tu consulta. Es gratis.</p>
       </div>
-      <a class="btn btn-main" href="veterinarios.html">Inscribirme →</a>
+      <a class="btn btn-inverse" href="veterinarios.html">Inscribirme</a>
     </div>
   </div>
 </section>
 
-<section class="band-soft" id="preguntas">
+<!-- ══ 8. PREGUNTAS ══ -->
+<section class="section bg-tint" id="preguntas">
+  <div class="container faq-wrap">
+    <div class="sec-head left" style="margin-bottom:0">
+      <span class="overline">Preguntas frecuentes</span>
+      <h2 class="h1">Lo que todos preguntan</h2>
+      <p class="lead">¿Tienes otra duda? Escríbenos a <a href="mailto:appmipet@gmail.com" style="font-weight:800">appmipet@gmail.com</a>.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>¿De verdad es gratis? ¿Dónde está la trampa?<svg class="ico"><use href="img/ui/icons.svg#chevron-down"/></svg></summary><p>Sí. El carnet, el QR, los recordatorios, el aviso de cada escaneo, el aviso protegido y el carnet para imprimir son gratis y van a seguir siéndolo. No te pedimos tarjeta. Lo único que se paga son las placas y el carnet en PVC, y son completamente opcionales.</p></details>
+      <details><summary>¿Necesito una contraseña?<svg class="ico"><use href="img/ui/icons.svg#chevron-down"/></svg></summary><p>No, y nunca te vamos a pedir una. Para entrar escribes tu correo y te llega un código; lo escribes y listo. Así nadie más puede cambiar el carnet de tu peludo ni apagarle el modo perdido.</p></details>
+      <details><summary>¿El carnet digital y el carnet físico son lo mismo?<svg class="ico"><use href="img/ui/icons.svg#chevron-down"/></svg></summary><p>No. El carnet digital es gratis y lo usas desde el celular. Desde “Mis carnets” también puedes descargar gratis su carnet plegable para imprimir en casa. El carnet en PVC tipo tarjeta es un producto opcional de $59.900 para quien lo quiere más resistente.</p></details>
+      <details><summary>¿Tengo que comprar la placa?<svg class="ico"><use href="img/ui/icons.svg#chevron-down"/></svg></summary><p>No. El carnet digital funciona sin comprar una placa. La placa es opcional y sirve para llevar el Código Kolita y su QR siempre en el collar, en un formato resistente. Tú decides.</p></details>
+      <details><summary>¿Cómo pido la placa y cómo pago?<svg class="ico"><use href="img/ui/icons.svg#chevron-down"/></svg></summary><p>Primero crea el carnet de tu peludo, que es gratis. Al terminar recibes su Código Kolita. Luego toca “Pedir esta placa”, llena el formulario y paga en línea con Wompi: tarjeta, PSE, Nequi o Bancolombia. El envío cuesta desde $9.000 y es gratis en pedidos desde $120.000.</p></details>
+      <details><summary>¿Tengo que descargar una app?<svg class="ico"><use href="img/ui/icons.svg#chevron-down"/></svg></summary><p>No. Kolita funciona en el navegador de cualquier celular. Ni tú ni la persona que encuentre a tu peludo necesitan instalar nada: con escanear el QR desde la cámara es suficiente.</p></details>
+      <details><summary>¿Quién puede ver mis datos?<svg class="ico"><use href="img/ui/icons.svg#chevron-down"/></svg></summary><p>El carnet muestra los datos de tu peludo y tu nombre. Tu número de celular no se muestra, salvo que tú actives la opción de mostrarlo mientras tu peludo esté perdido. Si alguien lo encuentra, primero tiene que decir quién es y dónde lo vio; ese aviso te llega a tu correo y tú decides si respondes. Tu correo no se le muestra nunca a nadie. Todos los detalles están en nuestra <a href="privacidad.html">Política de Privacidad</a>.</p></details>
+      <details><summary>¿Sirve para gatos y otros peludos?<svg class="ico"><use href="img/ui/icons.svg#chevron-down"/></svg></summary><p>¡Claro! Perros, gatos, conejos, aves y cualquier compañero de casa. Los gatos exploradores son, de hecho, los que más lo necesitan.</p></details>
+      <details><summary>¿Qué pasa si mi peludo se pierde?<svg class="ico"><use href="img/ui/icons.svg#chevron-down"/></svg></summary><p>Puedes activar el modo perdido y su carnet muestra una alerta. Quien lo encuentre escanea el QR, ve su carnet y llena un aviso corto: quién es, su WhatsApp, dónde lo vio y una foto. Ese aviso te llega a tu correo con la ubicación aproximada, y tú decides si lo contactas. Tu número nunca queda expuesto.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 9. CIERRE ══ -->
+<section class="section">
+  <div class="container closing">
+    <span class="ico-circle accent round"><svg class="ico"><use href="img/ui/icons.svg#heart"/></svg></span>
+    <h2 class="display" style="max-width:760px">Su carnet lo protege. Crearlo toma 2 minutos.</h2>
+    <p class="lead">Gratis para perros, gatos y todos los peludos de la casa. Sin contraseñas, sin tarjeta.</p>
+    <a class="btn btn-primary" href="registro.html" data-crear="cierre">Crear su carnet gratis</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer class="k-footer">
   <div class="container">
-    <div class="sec-kicker">Preguntas frecuentes</div>
-    <h2 class="sec-title">Lo que todos preguntan</h2>
-    <details class="faq-box">
-      <summary>
-        <span><b>Ver las preguntas frecuentes</b><small>9 preguntas · gratis, placas, privacidad y más</small></span>
-        <span class="faq-open">Ver preguntas</span>
-      </summary>
-    <div class="faq-list">
-      <details>
-        <summary>¿De verdad es gratis? ¿Dónde está la trampa?</summary>
-        <p>Sí. El carnet, el QR, los recordatorios, el aviso de cada escaneo, el aviso protegido y el carnet para imprimir son gratis y van a seguir siéndolo. No te pedimos tarjeta. Lo único que se paga son las placas y el carnet en PVC, y son completamente opcionales.</p>
-      </details>
-      <details>
-        <summary>¿Necesito una contraseña?</summary>
-        <p>No, y nunca te vamos a pedir una. Para entrar escribes tu correo y te llega un código; lo escribes y listo. Así nadie más puede cambiar el carnet de tu peludo ni apagarle el modo perdido, y tú no tienes que recordar nada.</p>
-      </details>
-      <details>
-        <summary>¿El carnet digital y el carnet físico son lo mismo?</summary>
-        <p>No. El carnet digital es gratis y lo usas desde el celular. Desde "Mis carnets" también puedes descargar gratis su carnet plegable para imprimir en casa. El carnet en PVC tipo tarjeta es un producto opcional de $59.900 para quien lo quiere más resistente.</p>
-      </details>
-      <details>
-        <summary>¿Tengo que comprar la placa?</summary>
-        <p>No. El carnet digital funciona sin comprar una placa. La placa es opcional y sirve para llevar el Código Kolita y su QR siempre en el collar, en un formato resistente. Tú decides.</p>
-      </details>
-      <details>
-        <summary>¿Cómo pido la placa y cómo pago?</summary>
-        <p>Primero crea el carnet de tu peludo, que es gratis. Al terminar recibes su Código Kolita. Luego toca "Pedir aquí" en la placa que te guste y llena el formulario. Te escribimos por WhatsApp con el valor del envío (se paga aparte) y los datos para pagar.</p>
-      </details>
-      <details>
-        <summary>¿Tengo que descargar una app?</summary>
-        <p>No. Kolita funciona en el navegador de cualquier celular. Ni tú ni la persona que encuentre a tu peludo necesitan instalar nada — con escanear el QR desde la cámara es suficiente.</p>
-      </details>
-      <details>
-        <summary>¿Quién puede ver mis datos?</summary>
-        <p>El carnet muestra los datos de tu peludo y tu nombre. Tu número de celular no se muestra, salvo que tú actives la opción de mostrarlo mientras tu peludo esté perdido. Si alguien lo encuentra, primero tiene que decir quién es y dónde lo vio; ese aviso te llega a tu correo y tú decides si respondes. Tu correo no se le muestra nunca a nadie. Todos los detalles están en nuestra <a href="privacidad.html">Política de Privacidad</a>.</p>
-      </details>
-      <details>
-        <summary>¿Sirve para gatos y otros peludos?</summary>
-        <p>¡Claro! Perros, gatos, conejos, aves y cualquier compañero de casa. Los gatos exploradores son, de hecho, los que más lo necesitan.</p>
-      </details>
-      <details>
-        <summary>¿Qué pasa si mi peludo se pierde?</summary>
-        <p>Puedes activar el modo perdido y su carnet muestra una alerta. Quien lo encuentre escanea el QR, ve su carnet y llena un aviso corto: quién es, su WhatsApp, dónde lo vio y una foto. Ese aviso te llega a tu correo con la ubicación aproximada, y tú decides si lo contactas. Tu número nunca queda expuesto.</p>
-      </details>
+    <div class="inner">
+      <a class="logo" href="/" aria-label="Kolita, inicio"><img src="img/ui/logo-kolita-white.svg" alt="Kolita" width="176" height="54"></a>
+      <nav aria-label="Pie de página">
+        <a href="#como">Cómo funciona</a>
+        <a href="placas.html">Placas</a>
+        <a href="adoptar.html">Adoptar</a>
+        <a href="veterinarios.html">Veterinarios</a>
+        <a href="/blog/">Blog</a>
+        <a href="garantia.html">Garantía</a>
+        <a href="privacidad.html">Privacidad</a>
+      </nav>
+      <a class="ig" href="https://www.instagram.com/kolita_app" target="_blank" rel="noopener"><svg class="ico"><use href="img/ui/icons.svg#instagram"/></svg>@kolita_app</a>
     </div>
-    </details>
+    <div class="bottom">
+      <span>El carnet digital de tu peludo · Medellín, Colombia</span>
+      <a href="/en/">🌎 English</a>
+      <span style="margin-left:auto">Hecho con 🧡 en Medellín</span>
+    </div>
   </div>
-</section>
-
-<section class="container cta-end">
-  <div class="cta-box">
-    <h2>Su carnet lo protege.<br>Crearlo toma 2 minutos.</h2>
-    <p>Gratis para perros, gatos y todos los peludos de la casa. Sin contraseñas, sin tarjeta 🐾</p>
-    <a class="btn btn-main" href="registro.html">Crear carnet gratis →</a>
-  </div>
-</section>
-
-<footer>
-  <div class="f-brand">
-    <img class="brand-logo-footer" src="/logo-kolita.png" alt="">
-    <span class="brand-word-footer">kolita</span>
-  </div>
-  <p>El carnet digital de tu peludo · Medellín, Colombia 🇨🇴 · <a href="/blog/" style="color:var(--mut);">Blog</a> · <a href="/en/" style="color:var(--mut);">English</a> · <a href="garantia.html" style="color:var(--mut);">Garantía</a> · <a href="privacidad.html" style="color:var(--mut);">Política de Privacidad</a></p>
 </footer>
 
-<div class="sticky-cta"><a href="registro.html">Crear su carnet gratis 🐾</a></div>
+<div class="sticky-cta"><a class="btn btn-primary" href="registro.html" data-crear="fijo_celular">Crear su carnet gratis</a></div>
 
 <script>
 // Contador real de carnets. La base solo devuelve el número, ningún dato de nadie.
 (function(){
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZkd2JzdHF4cWRhaWx5ZWVkbXVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5MDEwMDEsImV4cCI6MjA5OTQ3NzAwMX0.GG6O9z1Exu5z0DsM8Fzk-fx1h2BIII0I9flMVZiPwIw';
   fetch('https://fdwbstqxqdailyeedmuo.supabase.co/rest/v1/rpc/contar_carnets', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json',
-      'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZkd2JzdHF4cWRhaWx5ZWVkbXVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5MDEwMDEsImV4cCI6MjA5OTQ3NzAwMX0.GG6O9z1Exu5z0DsM8Fzk-fx1h2BIII0I9flMVZiPwIw',
-      'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZkd2JzdHF4cWRhaWx5ZWVkbXVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5MDEwMDEsImV4cCI6MjA5OTQ3NzAwMX0.GG6O9z1Exu5z0DsM8Fzk-fx1h2BIII0I9flMVZiPwIw' },
-    body: '{}'
+    method:'POST', headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY}, body:'{}'
   }).then(function(r){ return r.json(); }).then(function(n){
     if (typeof n === 'number' && n >= 10) {
-      document.getElementById('heroCountN').textContent = n;
+      document.getElementById('heroCountN').textContent = n.toLocaleString('es-CO');
       document.getElementById('heroCount').hidden = false;
     }
   }).catch(function(){});
 })();
-</script>
 
-<script>
+// Placas: el color elegido cambia la foto y el enlace de pedido.
 (function(){
-  var WA = 'https://wa.me/573123223627?text=';
-  var std  = { color:'negra' };
-  var foto = { color:'negra' };
-  var hue  = { color:'verde' };
-
-  // Los botones llevan al formulario de pedido con el producto y el color ya elegidos.
   function pedir(producto, color){ return 'pedido.html?producto=' + producto + (color ? '&color=' + encodeURIComponent(color) : ''); }
-  function refrescaStd(){  document.getElementById('btnStd').href  = pedir('estandar', std.color); }
-  function refrescaFoto(){ document.getElementById('btnFoto').href = pedir('foto', foto.color); }
-  function refrescaHue(){  document.getElementById('btnHue').href  = pedir('huesito', hue.color); }
-  function refrescaCarnetFisico(){
-    var el = document.getElementById('btnCarnetFisico');
-    if(el) el.href = pedir('carnet');
-  }
-
-  function pintaMetal(cuerpoId, cuerpo, grabado, claseFg, claseBg, claseSt){
-    document.getElementById(cuerpoId).setAttribute('fill', cuerpo);
-    document.querySelectorAll(claseFg).forEach(function(el){ el.setAttribute('fill', grabado); });
-    document.querySelectorAll(claseBg).forEach(function(el){ el.setAttribute('fill', cuerpo); });
-    if(claseSt) document.querySelectorAll(claseSt).forEach(function(el){ el.setAttribute('stroke', cuerpo); });
-  }
-
-  function conectarColores(grupoId, nomId, alElegir){
-    document.querySelectorAll('#' + grupoId + ' button').forEach(function(b){
+  var FOTOS = {
+    Std: function(c){ return c === 'plateada' ? 'img/placa-plateada.jpg.png' : 'img/placa-negra.jpg.png'; },
+    Foto: function(){ return 'img/placa-foto.jpg.png'; },
+    Hue: function(c){ return 'img/huesito-' + c + '.png'; }
+  };
+  var PRODUCTO = { Std:'estandar', Foto:'foto', Hue:'huesito' };
+  var PRECIO = { Std:69900, Foto:79900, Hue:49900 };
+  var elegido = { Std:'negra', Foto:'negra', Hue:'verde' };
+  Object.keys(PRODUCTO).forEach(function(k){
+    var grupo = document.getElementById('col' + k);
+    grupo.querySelectorAll('button').forEach(function(b){
       b.addEventListener('click', function(){
-        document.querySelectorAll('#' + grupoId + ' button').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+        grupo.querySelectorAll('button').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
         b.setAttribute('aria-pressed','true');
-        document.getElementById(nomId).textContent = b.getAttribute('data-n');
-        alElegir(b);
+        var nombre = b.getAttribute('data-n'); var color = nombre.toLowerCase();
+        elegido[k] = color;
+        document.getElementById('nom' + k).textContent = nombre;
+        document.getElementById('img' + k).src = FOTOS[k](color);
+        document.getElementById('btn' + k).href = pedir(PRODUCTO[k], color);
       });
     });
-  }
-
-  conectarColores('colStd', 'nomStd', function(b){
-    std.color = b.getAttribute('data-n').toLowerCase();
-    pintaMetal('stdBody', b.getAttribute('data-c'), b.getAttribute('data-g'), '.s-fg', '.s-bg', null);
-    refrescaStd(); fotoStd();
-  });
-
-  conectarColores('colFoto', 'nomFoto', function(b){
-    foto.color = b.getAttribute('data-n').toLowerCase();
-    pintaMetal('fotBody', b.getAttribute('data-c'), b.getAttribute('data-g'), '.f-fg', '.f-bg', '.f-st');
-    refrescaFoto(); fotoFoto();
-  });
-
-  conectarColores('colHue', 'nomHue', function(b){
-    hue.color = b.getAttribute('data-n').toLowerCase();
-    document.getElementById('hueBody').setAttribute('fill', b.getAttribute('data-c'));
-    refrescaHue(); fotoHue();
-  });
-
-  // ── FOTOS REALES ──────────────────────────────────────────
-  // Si la foto existe en img/, se muestra; si no, se ve el dibujo.
-  //   Estándar : img/placa-negra · img/placa-plateada
-  //   Con foto : img/placa-foto-negra · img/placa-foto-plateada · img/placa-foto
-  //   Huesito  : img/huesito-verde · img/huesito-azul · img/huesito-morada
-  //              img/huesito-fucsia · img/huesito-rosada · img/huesito-naranja
-  //              img/huesito-plateada · img/huesito-negra · img/placa-huesito
-  var TERMINACIONES = ['.jpg', '.png', '.jpg.png', '.jpeg', '.JPG', '.PNG'];
-
-  function pintaFoto(img, svg, bases){
-    if(typeof bases === 'string') bases = [bases];
-    var b = 0, i = 0;
-    function intenta(){
-      if(i >= TERMINACIONES.length){ i = 0; b++;
-        if(b >= bases.length){ img.style.display='none'; svg.style.display=''; return; }
-      }
-      var src = bases[b] + TERMINACIONES[i++];
-      var p = new Image();
-      p.onload  = function(){ img.src = src; img.style.display='block'; svg.style.display='none'; };
-      p.onerror = intenta;
-      p.src = src;
-    }
-    intenta();
-  }
-
-  function fotoStd(){
-    pintaFoto(document.getElementById('imgStd'), document.getElementById('svgStd'),
-      std.color === 'plateada' ? ['img/placa-plateada'] : ['img/placa-negra']);
-  }
-  function fotoFoto(){
-    pintaFoto(document.getElementById('imgFoto'), document.getElementById('svgFoto'),
-      ['img/placa-foto-' + foto.color, 'img/placa-foto']);
-  }
-  function fotoHue(){
-    pintaFoto(document.getElementById('imgHue'), document.getElementById('svgHue'),
-      ['img/huesito-' + hue.color, 'img/placa-huesito']);
-  }
-
-  // ── CONTEO: clics en los botones de producto ──
-  // Se ve en Google Analytics → Informes → Interacción → Eventos
-  function contar(modelo, color, precio){
-    if(typeof gtag !== 'function') return;
-    gtag('event', 'clic_placa', { modelo:modelo, color:color, precio:precio, valor_pesos:precio });
-  }
-  document.getElementById('btnStd').addEventListener('click', function(){ contar('estandar', std.color, 69900); });
-  document.getElementById('btnFoto').addEventListener('click', function(){ contar('con_foto', foto.color, 79900); });
-  document.getElementById('btnHue').addEventListener('click', function(){ contar('huesito', hue.color, 49900); });
-  var bcf = document.getElementById('btnCarnetFisico');
-  if(bcf) bcf.addEventListener('click', function(){ contar('carnet_fisico', 'personalizado', 59900); });
-
-  // ── CONTEO: clics en "Crear carnet" ──
-  [['.nav-cta','menu'], ['.hero .btn-main','hero'], ['.free-cta','ventajas'],
-   ['.cta-end .btn-main','cierre'], ['.sticky-cta a','fijo_celular']]
-    .forEach(function(par){
-      var el = document.querySelector(par[0]);
-      if(el) el.addEventListener('click', function(){
-        if(typeof gtag === 'function') gtag('event', 'clic_crear_carnet', { desde: par[1] });
-      });
+    // Conteo en Google Analytics (Informes → Interacción → Eventos)
+    document.getElementById('btn' + k).addEventListener('click', function(){
+      if (typeof gtag === 'function') gtag('event','clic_placa',{ modelo:PRODUCTO[k], color:elegido[k], precio:PRECIO[k], valor_pesos:PRECIO[k] });
     });
+  });
+  document.getElementById('btnCarnetFisico').addEventListener('click', function(){
+    if (typeof gtag === 'function') gtag('event','clic_placa',{ modelo:'carnet_fisico', color:'personalizado', precio:59900, valor_pesos:59900 });
+  });
+  document.querySelectorAll('[data-crear]').forEach(function(a){
+    a.addEventListener('click', function(){ if (typeof gtag === 'function') gtag('event','clic_crear_carnet',{ desde:a.getAttribute('data-crear') }); });
+  });
 
-  // ── CARRUSEL del carnet físico ──
+  // Carnet físico: frente y reverso
   var track = document.getElementById('carnetTrack');
-  if(track){
-    var dots  = document.getElementById('carnetDots').querySelectorAll('button');
-    var cap   = document.getElementById('carnetCap');
-    var caras = ['Frente','Reverso'];
+  var caras = document.querySelectorAll('#carnetFaces button');
+  caras.forEach(function(b){ b.addEventListener('click', function(){ track.scrollTo({ left: track.clientWidth * +b.dataset.i, behavior:'smooth' }); }); });
+  var t0; track.addEventListener('scroll', function(){ clearTimeout(t0); t0 = setTimeout(function(){
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    caras.forEach(function(b, n){ b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+  }, 90); });
 
-    function irA(i){
-      track.scrollTo({ left: track.clientWidth * i, behavior:'smooth' });
-    }
-    function marcar(i){
-      dots.forEach(function(d,n){ d.setAttribute('aria-current', n===i ? 'true':'false'); });
-      cap.textContent = caras[i] || '';
-    }
-    dots.forEach(function(d,i){ d.addEventListener('click', function(){ irA(i); }); });
-    document.getElementById('cPrev').addEventListener('click', function(){
-      irA(Math.max(0, Math.round(track.scrollLeft / track.clientWidth) - 1));
-    });
-    document.getElementById('cNext').addEventListener('click', function(){
-      irA(Math.min(1, Math.round(track.scrollLeft / track.clientWidth) + 1));
-    });
-    var t0;
-    track.addEventListener('scroll', function(){
-      clearTimeout(t0);
-      t0 = setTimeout(function(){
-        marcar(Math.round(track.scrollLeft / track.clientWidth));
-      }, 90);
-    });
-  }
-
-  refrescaStd(); refrescaFoto(); refrescaHue(); refrescaCarnetFisico();
-  fotoStd(); fotoFoto(); fotoHue();
+  // Cerrar el menú del celular al tocar un enlace
+  document.querySelectorAll('.menu-panel a').forEach(function(a){ a.addEventListener('click', function(){ a.closest('details').removeAttribute('open'); }); });
+})();
+// CTA fija del celular: aparece solo cuando el botón del hero ya no se ve
+(function(){
+  var s=document.querySelector('.sticky-cta'), h=document.querySelector('.hero .actions');
+  if(!s||!h||!('IntersectionObserver' in window)) return;
+  s.hidden=true;
+  new IntersectionObserver(function(e){ s.hidden=e[0].isIntersecting || e[0].boundingClientRect.top>0; }).observe(h);
 })();
 </script>
-
 </body>
 </html>
