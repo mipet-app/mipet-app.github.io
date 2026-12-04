@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Activa tu placa — Kolita</title>
+<link rel="stylesheet" href="/css/kolita-tokens.css">
+<script src="/js/kolita-icons.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js" integrity="sha384-faMlYZUtkJj+Sh6Bmu/L0GzPcraRWN6CW+9RH3GUrK/Z0WS9tgaNNt0tHiLxsbdb" crossorigin="anonymous"></script>
+<script src="/js/kolita-auth.js"></script>
+<script src="/js/kolita-login.js"></script>
+<style>
+:root{
+  --bg:#ffffff; --soft:#e2eed8; --mid:#3e6b2f; --deep:#3e6b2f; --ink:#1e2a18; --mut:#567a40;
+  --line:#e3ded3; --alert:#b54a10; --naranja:#ff7a33;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Nunito Sans',sans-serif;background:#f1f7ec;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 16px 60px;color:var(--ink);}
+
+.top{max-width:460px;width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.wrap{max-width:460px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:28px 22px;box-shadow:0 14px 40px rgba(70,85,66,.08);}
+.hide{display:none!important;}
+
+.spinner{width:36px;height:36px;border:4px solid var(--soft);border-top-color:var(--mid);border-radius:50%;animation:spin .8s linear infinite;margin:26px auto 12px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.centro{text-align:center;}
+
+.ico{width:64px;height:64px;border-radius:50%;background:var(--soft);color:var(--deep);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.ico svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ico.ok{background:var(--mid);color:#fff;}
+
+.etq{display:inline-flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#b54a10;margin-bottom:10px;}
+.etq svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+h1{font-family:'Fraunces',serif;font-size:27px;font-weight:600;line-height:1.15;letter-spacing:-.01em;}
+.sub{font-size:15px;color:var(--mut);margin-top:10px;line-height:1.5;}
+
+.pasos{list-style:none;margin:22px 0 4px;display:flex;flex-direction:column;gap:10px;}
+.pasos li{display:flex;align-items:center;gap:12px;background:#f1f7ec;border-radius:16px;padding:12px 14px;font-size:14.5px;font-weight:700;}
+.pasos b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--mid);color:#fff;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+
+.pasos li.hecho{color:var(--mut);}
+.pasos li.hecho b{background:var(--soft);color:var(--deep);}
+.pasos b svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.pregunta{margin-top:22px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;text-align:center;}
+.btn-key,.btn-sec2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:999px;font-family:'Nunito Sans',sans-serif;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;border:none;margin-top:18px;padding:12px 18px;text-align:center;}
+.pregunta + .btn-key{margin-top:12px;}
+.btn-key{background:var(--naranja);color:#fff;box-shadow:0 8px 20px rgba(255,122,51,.28);}
+.btn-key:disabled{opacity:.55;cursor:default;box-shadow:none;}
+.btn-sec2{background:#fff;color:var(--deep);border:2px solid var(--deep);margin-top:12px;}
+.enlace{display:block;text-align:center;margin-top:16px;font-size:14px;font-weight:700;color:var(--mut);line-height:1.5;}
+.enlace a{color:var(--deep);font-weight:800;}
+
+.codigo{display:inline-block;background:var(--soft);color:var(--deep);border-radius:10px;padding:7px 14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;letter-spacing:2.5px;}
+
+.who{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:13px;padding:10px 13px;margin-bottom:18px;font-size:12.5px;font-weight:700;color:var(--deep);}
+.who span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.who button{background:none;border:none;color:var(--mut);font-size:12.5px;font-weight:800;cursor:pointer;font-family:'Nunito Sans',sans-serif;text-decoration:underline;flex:none;}
+
+.lista{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+.pet{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;font-family:'Nunito Sans',sans-serif;text-align:left;color:var(--ink);}
+.pet.on{border-color:var(--mid);background:#f1f7ec;}
+.pet-photo{width:56px;height:56px;border-radius:15px;object-fit:cover;background:var(--soft);flex:none;}
+.pet-photo-ph{width:56px;height:56px;border-radius:15px;background:var(--soft);color:var(--deep);display:flex;align-items:center;justify-content:center;flex:none;}
+.pet-photo-ph svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.pet-info{flex:1;min-width:0;}
+.pet-name{font-family:'Fraunces',serif;font-size:19px;font-weight:600;line-height:1.15;}
+.pet-breed{font-size:13px;color:var(--mut);font-weight:600;margin-top:2px;}
+.marca{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;}
+.marca svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.pet.on .marca{background:var(--mid);border-color:var(--mid);}
+
+.err{display:none;margin-top:14px;background:#fff3ec;border:1.5px solid #EAD4C9;color:#8A5238;border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.5;}
+.err.show{display:block;}
+.nota{margin-top:16px;background:#f1f7ec;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;color:var(--mut);line-height:1.5;text-align:left;}
+</style>
+<link rel="stylesheet" href="/css/kolita-app.css">
+</head>
+<body>
+
+<div class="top">
+  <img class="brand-logo" src="/img/ui/logo-kolita.svg" alt="Kolita" width="130" height="40">
+</div>
+
+<div class="wrap">
+
+  <!-- Abriendo -->
+  <div id="vCargando" class="centro">
+    <div class="spinner"></div>
+    <p class="sub" id="cargandoTxt">Leyendo tu placa…</p>
+  </div>
+
+  <!-- El código no existe -->
+  <div id="vNoExiste" class="centro hide">
+    <div class="ico"><svg aria-hidden="true"><use href="/img/ui/icons.svg#tag"/></svg></div>
+    <h1>No reconocemos esta placa</h1>
+    <p class="sub">Puede que el enlace esté incompleto. Escanea otra vez el código de tu placa.</p>
+    <p style="margin-top:16px;"><span class="codigo" id="codigoMalo"></span></p>
+    <p class="sub">Si sigue sin abrir, escríbenos a appmipet@gmail.com con el código que trae la placa.</p>
+  </div>
+
+  <!-- Entró sin escanear una placa -->
+  <div id="vSinCodigo" class="centro hide">
+    <div class="ico"><svg aria-hidden="true"><use href="/img/ui/icons.svg#scan"/></svg></div>
+    <h1>Escanea tu placa para activarla</h1>
+    <p class="sub">Abre la cámara de tu celular y apunta al código QR que trae tu placa Kolita. Desde ahí te guiamos paso a paso.</p>
+  </div>
+
+  <!-- Placa lista para activar -->
+  <div id="vLibre" class="hide">
+    <div class="etq"><svg aria-hidden="true"><use href="/img/ui/icons.svg#tag"/></svg><span>Placa Kolita · <span id="codigoLibre"></span></span></div>
+    <h1>Activa la placa de tu peludo</h1>
+    <p class="sub">Toma un minuto. Desde que la actives, quien la escanee verá cómo avisarle a tu familia.</p>
+    <ol class="pasos">
+      <li class="hecho"><b><svg aria-hidden="true"><use href="/img/ui/icons.svg#check"/></svg></b>Escaneaste tu placa</li>
+      <li><b>2</b>Dinos de quién es</li>
+      <li><b>3</b>Listo, la placa queda activa</li>
+    </ol>
+    <p class="pregunta">¿Tu peludo ya tiene carnet Kolita?</p>
+    <a class="btn-key" id="btnCrear" href="/registro.html">Todavía no, crearlo gratis</a>
+    <button class="btn-sec2" id="btnEmpezar">Sí, ya tiene carnet</button>
+  </div>
+
+  <!-- Ingreso con correo y código -->
+  <div id="vLogin" class="hide">
+    <div id="loginBox"></div>
+    <p class="enlace hide" id="loginSinCuenta">¿Aún no tienes carnet? <a class="aCrear" href="/registro.html">Créalo gratis</a> y tu placa queda activa de una.</p>
+  </div>
+
+  <!-- Elegir el peludo -->
+  <div id="vElegir" class="hide">
+    <div class="who"><span id="whoEmail"></span><button id="btnSalir">Salir</button></div>
+    <div id="elegirCon">
+      <h1>¿De quién es esta placa?</h1>
+      <p class="sub">Elige el peludo que la va a llevar en su collar.</p>
+      <div class="lista" id="petList"></div>
+      <div class="err" id="errActivar"></div>
+      <button class="btn-key" id="btnActivar" disabled>Elige a tu peludo</button>
+      <p class="enlace">¿Es para otro peludo? <a class="aCrear" href="/registro.html">Crea su carnet gratis</a> y la placa queda unida a él.</p>
+    </div>
+    <div id="elegirSin" class="centro hide">
+      <div class="ico"><svg aria-hidden="true"><use href="/img/ui/icons.svg#id-card"/></svg></div>
+      <h1>Primero, el carnet de tu peludo</h1>
+      <p class="sub">En esta cuenta todavía no hay carnets. Crea el de tu peludo, es gratis, y tu placa queda activa al terminar.</p>
+      <a class="btn-key aCrear" href="/registro.html">Crear su carnet gratis</a>
+    </div>
+  </div>
+
+  <!-- Activada -->
+  <div id="vListo" class="centro hide">
+    <div class="ico ok"><svg aria-hidden="true"><use href="/img/ui/icons.svg#check"/></svg></div>
+    <h1>¡Listo! Esta placa ya es de <span id="nombreListo"></span></h1>
+    <p class="sub">Desde ahora, quien la escanee verá su carnet y cómo avisarle a tu familia.</p>
+    <a class="btn-key" id="btnVerCarnet" href="#">Ver su carnet</a>
+    <p class="nota">Pónsela en el collar y pruébala: abre la cámara de tu celular y apunta al código de la placa.</p>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// KOLITA · ACTIVAR UNA PLACA GENÉRICA
+//
+// Las placas genéricas no llevan el nombre del peludo: traen un código propio
+// (kolita.co/a/?c=N93FC6) en el QR y en el chip NFC. Esta página hace dos cosas:
+//   1. Si la placa todavía no está activada, guía a la familia: si su peludo
+//      ya tiene carnet, lo elige; si no, lo crea y el carnet nace con el
+//      mismo código de la placa.
+//   2. Si ya está activada, lleva directo al carnet, igual que cualquier
+//      otra placa de Kolita.
+// Quién puede activar qué lo decide la base de datos, no esta página.
+// ═══════════════════════════════════════════════
+var SUPABASE_URL = 'https://fdwbstqxqdailyeedmuo.supabase.co';
+var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZkd2JzdHF4cWRhaWx5ZWVkbXVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5MDEwMDEsImV4cCI6MjA5OTQ3NzAwMX0.GG6O9z1Exu5z0DsM8Fzk-fx1h2BIII0I9flMVZiPwIw';
+
+var CODIGO = '';
+var elegido = null;
+var VISTAS = ['vCargando','vSinCodigo','vNoExiste','vLibre','vLogin','vElegir','vListo'];
+
+function qs(id){ return document.getElementById(id); }
+function ver(id){
+  VISTAS.forEach(function(v){ qs(v).classList.toggle('hide', v !== id); });
+  window.scrollTo(0, 0);
+}
+function icono(nombre){
+  var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('aria-hidden', 'true');
+  var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  u.setAttribute('href', '/img/ui/icons.svg#' + nombre);
+  s.appendChild(u);
+  return s;
+}
+
+async function iniciar(){
+  var p = new URLSearchParams(location.search);
+  // acepta ?c= y también ?C= por si algún lector cambia las mayúsculas
+  CODIGO = (p.get('c') || p.get('C') || '').trim().toUpperCase();
+  if(!CODIGO){ return ver('vSinCodigo'); }
+  // Los enlaces para crear el carnet llevan el código: así el carnet nuevo
+  // nace con el código de la placa y queda unido a ella.
+  var crear = '/registro.html?placa=' + encodeURIComponent(CODIGO);
+  qs('btnCrear').href = crear;
+  Array.prototype.forEach.call(document.querySelectorAll('.aCrear'), function(a){ a.href = crear; });
+
+  try{
+    var res = await fetch(SUPABASE_URL + '/rest/v1/rpc/placa_generica_estado', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
+      body: JSON.stringify({ p_codigo: CODIGO })
+    });
+    if(!res.ok) throw new Error('net');
+    var r = await res.json();
+
+    if(r && r.estado === 'activa' && r.pet_id){
+      // replace() en vez de href: así el botón "atrás" no devuelve a esta página
+      location.replace('/perfil.html?id=' + encodeURIComponent(r.pet_id));
+      return;
+    }
+    if(!r || r.estado !== 'libre'){ return noExiste(CODIGO); }
+
+    qs('codigoLibre').textContent = CODIGO;
+    // Si ya tiene la sesión abierta (por ejemplo, acaba de crear el carnet),
+    // pasa directo a elegir el peludo.
+    var sesion = await KolitaAuth.sesionActual();
+    if(sesion) return abrirElegir();
+    ver('vLibre');
+  }catch(e){
+    console.error(e);
+    noExiste(CODIGO);
+  }
+}
+
+function noExiste(codigo){
+  qs('codigoMalo').textContent = codigo;
+  qs('codigoMalo').parentNode.classList.toggle('hide', !codigo);
+  ver('vNoExiste');
+}
+
+function mostrarLogin(){
+  ver('vLogin');
+  qs('loginSinCuenta').classList.add('hide');
+  KolitaLogin.montar(qs('loginBox'), {
+    icono: '🔎',
+    titulo: 'Entra con tu correo',
+    subtitulo: 'Escribe el correo con el que creaste el carnet de tu peludo y te enviamos un código.',
+    crearSiNoExiste: false,
+    nota: 'Kolita no usa contraseñas. Cada vez que entres te enviamos un código nuevo a tu correo.',
+    alNoExistir: function(){ qs('loginSinCuenta').classList.remove('hide'); },
+    alEntrar: function(){ abrirElegir(); }
+  });
+}
+
+async function abrirElegir(){
+  ver('vCargando');
+  qs('cargandoTxt').textContent = 'Buscando a tus peludos…';
+  qs('whoEmail').textContent = (await KolitaAuth.correoDeSesion()) || '';
+  await KolitaAuth.reclamarCarnets();
+
+  var r = await KolitaAuth.client
+    .from('pets')
+    .select('id,name,species,breed,sex,photo_url')
+    .order('created_at', { ascending: true });
+
+  var pets = (r && r.data) || [];
+  var lista = qs('petList');
+  lista.innerHTML = '';
+  elegido = null;
+  qs('errActivar').classList.remove('show');
+
+  qs('elegirCon').classList.toggle('hide', pets.length === 0);
+  qs('elegirSin').classList.toggle('hide', pets.length !== 0);
+
+  pets.forEach(function(p){ lista.appendChild(tarjeta(p)); });
+  // Si solo hay un peludo, queda elegido de una vez.
+  if(pets.length === 1){ lista.firstChild.click(); }
+  else { actualizarBoton(); }
+  ver('vElegir');
+}
+
+// Todo con createElement + textContent: nada de pegar texto dentro del HTML.
+function tarjeta(p){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'pet';
+
+  if(p.photo_url && /^https:\/\//i.test(p.photo_url)){
+    var img = document.createElement('img');
+    img.className = 'pet-photo'; img.alt = ''; img.src = p.photo_url;
+    b.appendChild(img);
+  }else{
+    var ph = document.createElement('div');
+    ph.className = 'pet-photo-ph';
+    var esp = (p.species || '').toLowerCase();
+    ph.appendChild(icono(esp === 'gato' ? 'cat' : (esp === 'perro' ? 'dog' : 'paw')));
+    b.appendChild(ph);
+  }
+
+  var info = document.createElement('div');
+  info.className = 'pet-info';
+  var nm = document.createElement('div');
+  nm.className = 'pet-name'; nm.textContent = p.name || 'Sin nombre';
+  info.appendChild(nm);
+  var raza = [p.breed, p.sex === 'macho' ? 'Macho' : (p.sex === 'hembra' ? 'Hembra' : '')].filter(Boolean).join(' · ');
+  if(raza){
+    var br = document.createElement('div');
+    br.className = 'pet-breed'; br.textContent = raza;
+    info.appendChild(br);
+  }
+  b.appendChild(info);
+
+  var m = document.createElement('span');
+  m.className = 'marca';
+  m.appendChild(icono('check'));
+  b.appendChild(m);
+
+  b.onclick = function(){
+    elegido = p;
+    Array.prototype.forEach.call(qs('petList').children, function(c){ c.classList.remove('on'); });
+    b.classList.add('on');
+    actualizarBoton();
+  };
+  return b;
+}
+
+function actualizarBoton(){
+  var btn = qs('btnActivar');
+  btn.disabled = !elegido;
+  btn.textContent = elegido ? ('Activar la placa de ' + (elegido.name || 'mi peludo')) : 'Elige a tu peludo';
+}
+
+async function activar(){
+  if(!elegido) return;
+  var btn = qs('btnActivar');
+  var err = qs('errActivar');
+  err.classList.remove('show');
+  btn.disabled = true; btn.textContent = 'Activando…';
+
+  var r = await KolitaAuth.client.rpc('activar_placa_generica', { p_codigo: CODIGO, p_pet_id: elegido.id });
+  if(r.error){
+    err.textContent = r.error.message || 'No pudimos activar la placa. Intenta de nuevo en un momento.';
+    err.classList.add('show');
+    actualizarBoton();
+    return;
+  }
+  qs('nombreListo').textContent = elegido.name || 'tu peludo';
+  qs('btnVerCarnet').textContent = 'Ver el carnet de ' + (elegido.name || 'tu peludo');
+  qs('btnVerCarnet').href = '/perfil.html?id=' + encodeURIComponent(elegido.id);
+  if(window.gtag) gtag('event', 'activar_placa_generica');
+  ver('vListo');
+}
+
+qs('btnEmpezar').onclick = mostrarLogin;
+qs('btnActivar').onclick = activar;
+qs('btnSalir').onclick = async function(){ await KolitaAuth.salir(); mostrarLogin(); };
+
+iniciar();
+</script>
+</body>
+</html>
